@@ -1,0 +1,935 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bina Raseed — a public record of bribes paid in India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Karla:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#E3E9E2;
+  --stub:#F7F9F4;
+  --ink:#14231C;
+  --muted:#65786D;
+  --stamp:#B4232A;
+  --seal:#1F3A6E;
+  --line:#C3CFC4;
+  --display:"Bitter",Georgia,serif;
+  --body:"Karla","Helvetica Neue",Arial,sans-serif;
+  --data:"Courier Prime","Courier New",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 28px;background-attachment:fixed}
+a{color:var(--seal)}
+:focus-visible{outline:2.5px solid var(--stamp);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+/* ---------- header ---------- */
+header{border-bottom:2px solid var(--ink);background:var(--paper)}
+.bar{display:flex;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}
+.seal{width:38px;height:38px;border:2px solid var(--seal);border-radius:50%;display:grid;place-items:center;
+  font-family:var(--data);font-size:9px;font-weight:700;color:var(--seal);letter-spacing:.5px;line-height:1;text-align:center;flex:none}
+.wordmark{font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-.2px;margin:0}
+.wordmark span{display:block;font-family:var(--data);font-size:10px;font-weight:400;letter-spacing:1.6px;
+  text-transform:uppercase;color:var(--muted);margin-top:2px}
+.bar .spacer{flex:1}
+.backlink{font-family:var(--data);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--seal)}
+.menu{display:flex;flex-wrap:wrap;border-top:1.5px solid var(--line)}
+.menu a{padding:11px 16px;font-family:var(--data);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;
+  text-decoration:none;color:var(--muted);border-right:1.5px solid var(--line)}
+.menu a:hover{background:var(--stub);color:var(--ink)}
+.menu a.on{background:var(--ink);color:var(--stub)}
+
+/* ---------- buttons ---------- */
+button{font-family:var(--body);font-size:15px;cursor:pointer}
+.btn{background:var(--ink);color:var(--stub);border:none;padding:11px 18px;font-weight:700;letter-spacing:.2px}
+.btn:hover{background:var(--seal)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:9px 16px;font-weight:700}
+.btn-ghost:hover{background:var(--ink);color:var(--stub)}
+.btn-quiet{background:none;border:none;color:var(--muted);font-family:var(--data);font-size:12px;
+  text-transform:uppercase;letter-spacing:1px;text-decoration:underline;padding:4px}
+
+/* ---------- the counterfoil ---------- */
+.stub{position:relative;background:var(--stub);border:1.5px solid var(--line);padding:20px 20px 20px 34px}
+.stub::before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;
+  background-image:radial-gradient(circle 3.2px at 8px 7px,var(--paper) 3.2px,transparent 3.4px);
+  background-size:16px 14px;background-repeat:repeat-y;border-right:1.5px dashed var(--line)}
+
+/* ---------- hero ---------- */
+.hero{padding:34px 0 30px}
+.hero .stub{padding:26px 26px 26px 42px}
+.eyebrow{font-family:var(--data);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,5.4vw,46px);line-height:1.06;
+  letter-spacing:-1px;margin:0 0 12px;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--stamp)}
+.hero p{margin:0 0 22px;max-width:52ch;color:var(--muted)}
+.ruled{border-top:1.5px dashed var(--line);padding-top:16px;display:flex;gap:30px;flex-wrap:wrap}
+.fig{min-width:110px}
+.fig b{display:block;font-family:var(--data);font-weight:700;font-size:23px;letter-spacing:-.5px}
+.fig small{font-family:var(--data);font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.hero .btn{margin-top:22px}
+
+/* ---------- form ---------- */
+.panel{margin:0 0 34px}
+.panel[hidden]{display:none}
+.panel .stub{padding:24px 24px 24px 40px}
+.panel h2{font-family:var(--display);font-size:22px;margin:0 0 4px}
+.panel .lead{color:var(--muted);font-size:14px;margin:0 0 20px}
+.warn{border-left:4px solid var(--stamp);background:rgba(180,35,42,.06);padding:11px 14px;margin:0 0 22px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.wide{grid-column:1/-1}
+label{font-family:var(--data);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+label .req{color:var(--stamp)}
+input,select,textarea{font-family:var(--body);font-size:15px;color:var(--ink);background:#fff;
+  border:1.5px solid var(--line);border-bottom:1.5px solid var(--ink);padding:10px 11px;width:100%;border-radius:0}
+textarea{resize:vertical;min-height:88px}
+input[type=number]{font-family:var(--data)}
+.hint{font-size:12px;color:var(--muted)}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radios label{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;padding:9px 12px;
+  font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+.radios input{width:auto;accent-color:var(--stamp)}
+.radios label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.check input{width:auto;margin-top:3px;accent-color:var(--stamp)}
+.actions{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.error{color:var(--stamp);font-size:14px;font-weight:700}
+
+/* ---------- filters ---------- */
+.filters{position:sticky;top:0;z-index:5;background:var(--paper);border-top:2px solid var(--ink);
+  border-bottom:1.5px solid var(--line);padding:12px 0}
+.filters .row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end}
+.filters .field{gap:4px}
+.filters select,.filters input{padding:8px 9px;font-size:14px}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 0 12px;flex-wrap:wrap}
+.count p{margin:0;font-family:var(--data);font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- report cards ---------- */
+.list{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding-bottom:40px}
+.rec .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.rec .ref{font-family:var(--data);font-size:11px;letter-spacing:1px;color:var(--muted)}
+.rec h3{font-family:var(--display);font-size:19px;line-height:1.2;margin:6px 0 2px}
+.rec .where{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+.rec .amt{font-family:var(--data);font-weight:700;font-size:27px;letter-spacing:-1px;color:var(--stamp);
+  border-top:1.5px dashed var(--line);padding-top:12px;margin-top:2px}
+.rec .amt small{display:block;font-size:10px;font-weight:400;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.rec .story{font-size:14.5px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.stamp{font-family:var(--data);font-weight:700;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;
+  border:2px solid currentColor;padding:5px 8px;transform:rotate(-5deg);text-align:center;flex:none;max-width:120px;
+  color:var(--stamp);opacity:.9;line-height:1.15}
+.stamp.blue{color:var(--seal)}
+.rec .foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;
+  border-top:1.5px dashed var(--line)}
+.metoo{display:inline-flex;align-items:center;gap:9px;background:none;border:1.5px solid var(--ink);color:var(--ink);
+  padding:8px 13px;font-family:var(--data);font-weight:700;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
+.metoo:hover{background:var(--ink);color:var(--stub)}
+.metoo b{font-size:14px;letter-spacing:0}
+.metoo.on{background:var(--seal);border-color:var(--seal);color:var(--stub)}
+.metoo.on:hover{background:var(--stamp);border-color:var(--stamp)}
+
+.tag.proof{border-color:var(--stamp);color:var(--stamp)}
+input[type=file]{background:#fff;padding:9px;font-family:var(--data);font-size:12.5px}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.thumbs figure{position:relative;margin:0;width:92px;height:92px;border:1.5px solid var(--ink);background:#fff}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:-9px;right:-9px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--stub);
+  background:var(--stamp);color:var(--stub);font-family:var(--data);font-weight:700;font-size:13px;line-height:1;padding:0}
+.atts{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.att{width:78px;height:78px;padding:0;border:1.5px solid var(--line);background:var(--paper);overflow:hidden;
+  font-family:var(--data);font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.att img{width:100%;height:100%;object-fit:cover;display:block}
+.att.has:hover{border-color:var(--stamp)}
+.rec .story.clip{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.more,.legal{background:none;border:1.5px solid var(--line);color:var(--muted);padding:8px 12px;
+  font-family:var(--data);font-weight:700;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
+.more:hover,.legal:hover{border-color:var(--ink);color:var(--ink)}
+.legal{border-color:var(--seal);color:var(--seal)}
+.legal:hover{background:var(--seal);color:var(--stub)}
+.detail{margin-top:14px;padding-top:14px;border-top:1.5px dashed var(--line)}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:0}
+.detail dt{font-family:var(--data);font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.detail dd{margin:0;font-size:14.5px}
+.detail .pattern{margin:14px 0 0;padding:11px 13px;background:var(--paper);border-left:4px solid var(--seal);font-size:14px}
+.support{background:none;border:1.5px solid var(--stamp);color:var(--stamp);padding:8px 12px;
+  font-family:var(--data);font-weight:700;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
+.support:hover{background:var(--stamp);color:var(--stub)}
+.track{height:12px;background:var(--paper);border:1.5px solid var(--ink);margin:6px 0 8px}
+.fill{height:100%;background:var(--stamp)}
+.raised{font-family:var(--data);font-weight:700;font-size:21px;letter-spacing:-.5px}
+.raised span{color:var(--muted);font-weight:400;font-size:14px}
+.tiers{display:grid;gap:10px;margin:6px 0 4px}
+.tier{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1.5px solid var(--line);
+  border-bottom:1.5px solid var(--ink);padding:13px 15px;width:100%;font-family:var(--body);font-size:15px;color:var(--ink)}
+.tier:hover{border-color:var(--stamp);box-shadow:inset 0 0 0 1px var(--stamp)}
+.tier b{font-family:var(--data);font-size:17px;flex:none;min-width:72px;color:var(--stamp)}
+.tier small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.ledger{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 10px}
+.ledger td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ledger td:last-child{text-align:right;font-family:var(--data);white-space:nowrap;padding-left:14px}
+.locked{border:1.5px dashed var(--line);padding:16px;background:var(--paper);font-size:14.5px}
+.demo-flag{background:var(--seal);color:var(--stub);font-family:var(--data);font-weight:700;font-size:10.5px;
+  letter-spacing:1.4px;text-transform:uppercase;padding:9px 13px;margin:0 0 18px}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(20,35,28,.92);overflow-y:auto;padding:28px 16px}
+.sheet[hidden]{display:none}
+.sheet .doc{max-width:720px;margin:0 auto;background:var(--stub);border:1.5px solid var(--ink);padding:30px 30px 30px 44px;position:relative}
+.sheet .doc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;
+  background-image:radial-gradient(circle 3.2px at 8px 7px,var(--stub) 3.2px,transparent 3.4px);
+  background-color:var(--paper);background-size:16px 14px;background-repeat:repeat-y;border-right:1.5px dashed var(--line)}
+.sheet h2{font-family:var(--display);font-size:25px;margin:8px 0 4px}
+.sheet .sub{font-family:var(--data);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+.sheet section{border-top:1.5px dashed var(--line);padding:18px 0 2px}
+.sheet h3{font-family:var(--data);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--stamp);margin:0 0 8px}
+.sheet h3.blue{color:var(--seal)}
+.sheet p{margin:0 0 10px;font-size:15px}
+.sheet ul{margin:0 0 10px;padding-left:20px;font-size:15px}
+.sheet li{margin-bottom:7px}
+.sheet .cite{font-family:var(--data);font-weight:700;font-size:13px}
+.sheet .tel{font-family:var(--data);font-weight:700;font-size:19px;letter-spacing:1px;color:var(--stamp)}
+.sheet .fine{font-size:13px;color:var(--muted);border-top:1.5px solid var(--ink);margin-top:20px;padding-top:14px}
+.sheet .close{display:block;margin:18px auto 0;background:var(--stub);border:none;padding:11px 18px;
+  font-family:var(--data);font-weight:700;font-size:11px;letter-spacing:1.4px;text-transform:uppercase}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(20,35,28,.92);display:grid;place-items:center;padding:24px}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:100%;max-height:82vh;border:6px solid var(--stub)}
+.lightbox .close{position:absolute;top:18px;right:18px;background:var(--stub);border:none;padding:10px 15px;
+  font-family:var(--data);font-weight:700;font-size:11px;letter-spacing:1.4px;text-transform:uppercase}
+.tag{display:inline-block;font-family:var(--data);font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;
+  border:1.5px solid var(--line);padding:3px 7px;margin:0 6px 6px 0;color:var(--muted)}
+.tag.demo{border-color:var(--seal);color:var(--seal)}
+.empty{grid-column:1/-1;text-align:center;padding:56px 20px;border:1.5px dashed var(--line)}
+.empty h3{font-family:var(--display);font-size:20px;margin:0 0 6px}
+.empty p{color:var(--muted);margin:0 0 16px}
+
+footer{border-top:2px solid var(--ink);padding:22px 0 40px;font-size:13px;color:var(--muted)}
+footer p{max-width:66ch;margin:0 0 10px}
+
+@media (max-width:760px){
+  .grid,.list{grid-template-columns:1fr}
+  .filters .row{grid-template-columns:1fr 1fr}
+  .hero .stub,.panel .stub{padding:20px 18px 20px 34px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header>
+  <div class="wrap bar">
+    <div class="seal">BR</div>
+    <h1 class="wordmark">Bina Raseed<span>The receipt you never got</span></h1>
+    <div class="spacer"></div>
+    <button class="btn" id="openForm">File a report</button>
+  </div>
+  <nav class="wrap menu">
+    <a class="on" href="bina-raseed.html">Public record</a>
+    <a href="file-privately.html">File privately</a>
+    <a href="legal-help.html">Legal help</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="stub">
+      <p class="eyebrow">Public record · Anonymous · India</p>
+      <h1>A bribe is money paid with <em>no receipt</em>.</h1>
+      <p>File the missing one. Say which office asked, what it was for, and how much — without naming any person. Every report is public, so anyone can see which departments demand money and how much they ask for.</p>
+      <div class="ruled">
+        <div class="fig"><b id="statCount">—</b><small>Reports filed</small></div>
+        <div class="fig"><b id="statAmount">—</b><small>Total reported</small></div>
+        <div class="fig"><b id="statDept">—</b><small>Most reported</small></div>
+        <div class="fig"><b id="statCity">—</b><small>Cities covered</small></div>
+      </div>
+      <button class="btn" id="openForm2">File a report</button>
+    </div>
+  </section>
+
+  <section class="panel" id="panel" hidden>
+    <div class="stub">
+      <h2>File a report</h2>
+      <p class="lead">Takes about a minute. You are not asked for your name, phone number or email.</p>
+      <div class="warn"><strong>Do not name any individual.</strong> Name the office and the department only — "Sub-Registrar office, Naranpura", not a person. Reports naming people are removed.<br><br>This report gets published on the site. If you cannot afford that, <a href="file-privately.html">file it privately instead</a> — a private filing is read only by the review team and is never listed.</div>
+
+      <form id="form" novalidate>
+        <div class="grid">
+          <div class="field">
+            <label for="f-state">State or UT <span class="req">*</span></label>
+            <select id="f-state" required></select>
+          </div>
+          <div class="field">
+            <label for="f-city">City or town <span class="req">*</span></label>
+            <input id="f-city" list="cityList" placeholder="Ahmedabad" required>
+            <datalist id="cityList"></datalist>
+          </div>
+          <div class="field">
+            <label for="f-area">Area or office <span class="req">*</span></label>
+            <input id="f-area" placeholder="Naranpura, Sub-Registrar office" required>
+          </div>
+          <div class="field">
+            <label for="f-dept">Department <span class="req">*</span></label>
+            <select id="f-dept" required></select>
+          </div>
+          <div class="field">
+            <label for="f-service">What did you need? <span class="req">*</span></label>
+            <input id="f-service" placeholder="Property registration" required>
+          </div>
+          <div class="field">
+            <label for="f-amount">Amount asked, in rupees <span class="req">*</span></label>
+            <input id="f-amount" type="number" min="0" step="1" placeholder="5000" required>
+          </div>
+          <div class="field">
+            <label for="f-month">Month it happened</label>
+            <input id="f-month" type="month">
+          </div>
+          <div class="field">
+            <label for="f-delay">How long were you made to wait?</label>
+            <input id="f-delay" placeholder="3 visits over 2 weeks">
+          </div>
+          <div class="field wide">
+            <label>What happened <span class="req">*</span></label>
+            <div class="radios">
+              <label><input type="radio" name="outcome" value="paid" checked> I paid</label>
+              <label><input type="radio" name="outcome" value="refused-got"> I refused and still got the work done</label>
+              <label><input type="radio" name="outcome" value="refused-denied"> I refused and the work was blocked</label>
+              <label><input type="radio" name="outcome" value="asked"> Money was asked, I walked away</label>
+            </div>
+          </div>
+          <div class="field wide">
+            <label for="f-story">Tell what happened</label>
+            <textarea id="f-story" maxlength="900" placeholder="I applied for the mutation of my flat. The clerk kept returning the file for small corrections until an agent outside told me the rate."></textarea>
+            <span class="hint">No names, no phone numbers, no vehicle or case numbers. <span id="counter">0 / 900</span></span>
+          </div>
+          <div class="field wide">
+            <label for="f-files">Proof — photo or scan, if you have it</label>
+            <input id="f-files" type="file" accept="image/*" multiple>
+            <span class="hint">Up to 3 images. Location and camera data are stripped from every photo before it is saved. Even so, cover faces, names, signatures, vehicle numbers and case numbers first — whatever you attach becomes public.</span>
+            <div class="thumbs" id="thumbs"></div>
+          </div>
+          <div class="field wide">
+            <label class="check"><input type="checkbox" id="f-agree">
+              <span>This happened to me or to someone I know, it is true to the best of my knowledge, and I have not named any individual.</span></label>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Publish report</button>
+          <button class="btn-ghost" type="button" id="cancel">Cancel</button>
+          <span class="error" id="err" role="alert"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<section class="filters">
+  <div class="wrap row">
+    <div class="field"><label for="q-state">State</label><select id="q-state"></select></div>
+    <div class="field"><label for="q-city">City</label><select id="q-city"></select></div>
+    <div class="field"><label for="q-area">Area or office</label><input id="q-area" placeholder="Search"></div>
+    <div class="field"><label for="q-dept">Department</label><select id="q-dept"></select></div>
+    <div class="field"><label for="q-sort">Sort</label><select id="q-sort">
+      <option value="new">Newest first</option>
+      <option value="same">Most people affected</option>
+      <option value="high">Highest amount</option>
+      <option value="low">Lowest amount</option>
+    </select></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="count">
+    <p id="resultCount">Loading reports…</p>
+    <button class="btn-quiet" id="clearFilters">Clear filters</button>
+  </div>
+  <div class="list" id="list"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Prototype.</strong> Reports here are stored in shared browser storage and are visible to everyone who opens this page. Entries marked <span class="tag demo">Sample</span> are made-up examples, added so the filters have something to work with.</p>
+    <p>This site collects offices, not people. It does not register complaints with any authority. To make a formal complaint, contact your state Anti-Corruption Bureau or the Central Vigilance Commission.</p>
+    <p><button class="btn-quiet" id="reset">Clear all reports and reload samples</button></p>
+  </div>
+</footer>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="doc" id="sheetDoc" role="dialog" aria-modal="true" aria-label="Legal reference for this report"></div>
+  <button class="close" id="closeSheet">Close</button>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="close" id="closeBox">Close</button>
+  <img id="boxImg" alt="Proof attached to a report">
+</div>
+
+<script>
+const STATES=["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
+const DEPTS=["Police","Municipal corporation or nagar palika","Regional Transport Office (RTO)","Sub-Registrar / property registration","Revenue and land records","Electricity board","Water supply and sewerage","Public Works Department","Government hospital or health","Education","Food and civil supplies (ration)","Labour","Commercial tax / GST","Income tax","Passport office","Customs and excise","Courts and judiciary","Panchayat","Pollution control board","Fire department","Railways","Public sector bank","Other"];
+const OUTCOMES={paid:"I paid","refused-got":"Refused, work still done","refused-denied":"Refused, work blocked",asked:"Asked, walked away"};
+const KEY="bina-raseed-reports-v1";
+const VOTES_KEY="bina-raseed-my-confirmations-v1";
+
+const SEED=[
+ {id:1,ref:"BR-2026-000101",state:"Gujarat",city:"Ahmedabad",area:"Naranpura, Sub-Registrar office",dept:"Sub-Registrar / property registration",service:"Flat registration",amount:12000,month:"2026-05",delay:"4 visits in 3 weeks",outcome:"paid",story:"The file was returned three times for tiny corrections. An agent sitting outside quoted a fixed rate and the same file cleared the next morning.",ts:1748000000000,demo:true},
+ {id:2,ref:"BR-2026-000102",state:"Gujarat",city:"Surat",area:"Katargam RTO",dept:"Regional Transport Office (RTO)",service:"Learner's licence slot",amount:1500,month:"2026-04",delay:"2 visits",outcome:"refused-got",story:"A tout at the gate offered a same-day slot. I refused, applied online again and got a date eleven days later.",ts:1746000000000,demo:true},
+ {id:3,ref:"BR-2026-000103",state:"Maharashtra",city:"Pune",area:"Kothrud ward office",dept:"Municipal corporation or nagar palika",service:"Shop licence renewal",amount:3000,month:"2026-06",delay:"5 weeks",outcome:"paid",story:"Renewal is supposed to be a counter job. The clerk kept the file pending until a fee was settled.",ts:1750000000000,demo:true},
+ {id:4,ref:"BR-2026-000104",state:"Uttar Pradesh",city:"Lucknow",area:"Gomti Nagar police station",dept:"Police",service:"Police verification for passport",amount:2000,month:"2026-03",delay:"3 weeks",outcome:"asked",story:"Verification was pending until a payment was suggested at the door. I complained to the passport office instead and it cleared.",ts:1743000000000,demo:true},
+ {id:5,ref:"BR-2026-000105",state:"Karnataka",city:"Bengaluru",area:"Jayanagar, BESCOM office",dept:"Electricity board",service:"New meter connection",amount:4500,month:"2026-05",delay:"6 weeks",outcome:"paid",story:"The inspection was scheduled twice and skipped twice. It happened the day after money changed hands at the site.",ts:1747000000000,demo:true},
+ {id:6,ref:"BR-2026-000106",state:"Gujarat",city:"Ahmedabad",area:"Vastrapur, Mamlatdar office",dept:"Revenue and land records",service:"Income certificate",amount:800,month:"2026-06",delay:"2 weeks",outcome:"refused-denied",story:"I refused and was told to come back after a month. The certificate is still not issued.",ts:1751000000000,demo:true},
+ {id:7,ref:"BR-2026-000107",state:"Delhi",city:"Delhi",area:"Rohini district court complex",dept:"Courts and judiciary",service:"Certified copy of an order",amount:600,month:"2026-02",delay:"9 days",outcome:"paid",story:"The copy was ready but not handed over until an extra amount was paid at the counter.",ts:1740000000000,demo:true},
+ {id:8,ref:"BR-2026-000108",state:"Tamil Nadu",city:"Chennai",area:"Ambattur, government hospital",dept:"Government hospital or health",service:"Birth certificate copy",amount:500,month:"2026-04",delay:"3 visits",outcome:"paid",story:"The record was said to be untraceable each time until a payment was made to the record room staff.",ts:1745000000000,demo:true}
+];
+
+const SEED_SAME={1:14,2:3,3:9,4:22,5:6,6:11,7:4,8:7};
+/* Only reports a moderator has checked can raise money. The rest show a locked fund. */
+const SEED_FUND={1:{verified:true,goal:6000,raised:2350},4:{verified:true,goal:6000,raised:4900},
+                 6:{verified:true,goal:3000,raised:410},3:{verified:true,goal:6000,raised:0}};
+const freshSeed=()=>SEED.map(r=>({...r,same:SEED_SAME[r.id]||0,
+  verified:!!(SEED_FUND[r.id]&&SEED_FUND[r.id].verified),
+  goal:SEED_FUND[r.id]?SEED_FUND[r.id].goal:0,
+  raised:SEED_FUND[r.id]?SEED_FUND[r.id].raised:0}));
+
+/* Anti-corruption authority by state. Contacts and portals change over time —
+   the sheet tells the reader to confirm on the official site before relying on them. */
+const STATE_BODY={
+ "Gujarat":{body:"Gujarat Anti-Corruption Bureau",tel:"1064",lok:"Gujarat Lokayukta",act:"Gujarat (Right of Citizens to Public Services) Act, 2013"},
+ "Maharashtra":{body:"Maharashtra Anti-Corruption Bureau",tel:"1064",lok:"Maharashtra Lokayukta",act:"Maharashtra Right to Public Services Act, 2015"},
+ "Delhi":{body:"Anti-Corruption Branch, Government of NCT of Delhi",tel:"1031",lok:"Delhi Lokayukta",act:"Delhi (Right of Citizen to Time Bound Delivery of Services) Act, 2011"},
+ "Karnataka":{body:"Karnataka Lokayukta police wing",tel:"1064",lok:"Karnataka Lokayukta",act:"Karnataka Sakala Services Act, 2011"},
+ "Tamil Nadu":{body:"Directorate of Vigilance and Anti-Corruption (DVAC)",tel:"1064",lok:"Tamil Nadu Lokayukta",act:""},
+ "Rajasthan":{body:"Rajasthan Anti-Corruption Bureau",tel:"1064",lok:"Rajasthan Lokayukta",act:"Rajasthan Guaranteed Delivery of Public Services Act, 2011"},
+ "Uttar Pradesh":{body:"UP Anti-Corruption Organisation / Vigilance Establishment",tel:"1064",lok:"Uttar Pradesh Lokayukta",act:"UP Janhit Guarantee Adhiniyam, 2011"},
+ "Madhya Pradesh":{body:"Special Police Establishment, MP Lokayukta",tel:"1064",lok:"Madhya Pradesh Lokayukta",act:"MP Lok Sewaon Ke Pradan Ki Guarantee Adhiniyam, 2010"},
+ "Bihar":{body:"Vigilance Investigation Bureau, Bihar",tel:"1064",lok:"Bihar Lokayukta",act:"Bihar Right to Public Services Act, 2011"},
+ "Kerala":{body:"Vigilance and Anti-Corruption Bureau, Kerala",tel:"1064",lok:"Kerala Lokayukta",act:"Kerala State Right to Service Act, 2012"},
+ "Telangana":{body:"Telangana Anti-Corruption Bureau",tel:"1064",lok:"Telangana Lokayukta",act:""},
+ "Andhra Pradesh":{body:"Andhra Pradesh Anti-Corruption Bureau",tel:"1064",lok:"Andhra Pradesh Lokayukta",act:""},
+ "Punjab":{body:"Punjab Vigilance Bureau",tel:"1064",lok:"Punjab Lokpal",act:"Punjab Right to Service Act, 2011"},
+ "Haryana":{body:"Haryana State Vigilance Bureau",tel:"1064",lok:"Haryana Lokayukta",act:"Haryana Right to Service Act, 2014"},
+ "West Bengal":{body:"State Vigilance Commission, West Bengal",tel:"",lok:"West Bengal Lokayukta",act:""},
+ "Odisha":{body:"Odisha Vigilance Directorate",tel:"1064",lok:"Odisha Lokayukta",act:"Odisha Right to Public Services Act, 2012"},
+ "Assam":{body:"Directorate of Vigilance and Anti-Corruption, Assam",tel:"1064",lok:"Assam Lokayukta",act:""},
+ "Jharkhand":{body:"Anti-Corruption Bureau, Jharkhand",tel:"1064",lok:"Jharkhand Lokayukta",act:""},
+ "Chhattisgarh":{body:"Anti-Corruption Bureau / EOW, Chhattisgarh",tel:"1064",lok:"Chhattisgarh Lokayukta",act:""},
+ "Uttarakhand":{body:"Vigilance Establishment, Uttarakhand",tel:"1064",lok:"Uttarakhand Lokayukta",act:""},
+ "Himachal Pradesh":{body:"State Vigilance and Anti-Corruption Bureau, HP",tel:"1064",lok:"Himachal Pradesh Lokayukta",act:""},
+ "Goa":{body:"Anti-Corruption Branch, Goa",tel:"1064",lok:"Goa Lokayukta",act:""}
+};
+const CENTRAL_DEPTS=["Passport office","Income tax","Customs and excise","Railways","Public sector bank"];
+
+function stateBody(state){
+  return STATE_BODY[state]||{body:"your State Anti-Corruption Bureau or Vigilance department",tel:"",lok:"the State Lokayukta",act:""};
+}
+function routeFor(dept,state){
+  const s=stateBody(state);
+  if(CENTRAL_DEPTS.includes(dept)){
+    const extra=dept==="Public sector bank"
+      ? ["The bank's own Chief Vigilance Officer. Every public sector bank has one, listed on its website.",
+         "The RBI Ombudsman, if the money was tied to a loan, an account or a service decision."]
+      : ["The Chief Vigilance Officer of that ministry or department.",
+         "The CBI, which handles central government servants in serious cases."];
+    return {lines:["The Central Vigilance Commission at cvc.gov.in. This department answers to the central government, not to the state.",
+                   "CPGRAMS at pgportal.gov.in, for the service failure itself.",...extra]};
+  }
+  if(dept==="Courts and judiciary"){
+    return {lines:["The Registrar (Vigilance) of the High Court for that state. Complaints about court staff do not go to the police.",
+                   "The District Judge, who has administrative control over the district court establishment.",
+                   `${s.body}, where the person taking money is not judicial staff.`]};
+  }
+  if(dept==="Police"){
+    return {lines:[`${s.body}${s.tel?", helpline "+s.tel:""}. It investigates police officers and is separate from the station involved.`,
+                   "The Superintendent of Police or the Police Commissioner for that district, in writing.",
+                   "The Police Complaints Authority in your state, set up after the Prakash Singh judgment.",
+                   "The State Human Rights Commission, if you were threatened or held."]};
+  }
+  return {lines:[`${s.body}${s.tel?", helpline "+s.tel:""}. It runs trap operations, and would rather be called before you pay than after.`,
+                 `${s.lok}, which takes written complaints against state officials.`,
+                 "The Vigilance Officer of that department, and the head of that office, in writing."]};
+}
+
+const ATT_PREFIX="bina-raseed-att:";
+const attCache={};
+let pendingAtts=[];
+
+/* Re-drawing through a canvas discards EXIF, so GPS coordinates,
+   camera serial and timestamps never leave the reporter's device. */
+function shrink(file,max=1100,quality=.62){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file);
+    const img=new Image();
+    img.onload=()=>{
+      const s=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement("canvas");
+      c.width=Math.round(img.width*s)||1;c.height=Math.round(img.height*s)||1;
+      const ctx=c.getContext("2d");
+      ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);
+      ctx.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL("image/jpeg",quality));
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("unreadable"));};
+    img.src=url;
+  });
+}
+async function saveAtts(id,arr){
+  let ok=true;
+  for(let i=0;i<arr.length;i++){
+    const k=ATT_PREFIX+id+":"+i;
+    attCache[k]=arr[i];
+    if(!window.storage||memoryOnly) continue;
+    try{await window.storage.set(k,arr[i],true);}catch(e){ok=false;}
+  }
+  return ok;
+}
+async function hydrateAtts(rows){
+  for(const r of rows){
+    for(let i=0;i<(r.atts||0);i++){
+      const k=ATT_PREFIX+r.id+":"+i;
+      if(attCache[k]===undefined){
+        try{attCache[k]=(await window.storage.get(k,true)).value;}
+        catch(e){attCache[k]=null;}
+      }
+      const slot=document.querySelector(`[data-att="${k}"]`);
+      if(!slot) continue;
+      if(attCache[k]){slot.innerHTML=`<img src="${attCache[k]}" alt="Proof attached to report ${esc(r.ref)}">`;slot.classList.add("has");}
+      else slot.textContent="Missing";
+    }
+  }
+}
+
+let reports=[];
+let myVotes=new Set();
+let expanded=new Set();
+let memoryOnly=false;
+
+/* ---------- storage ---------- */
+async function loadReports(){
+  if(!window.storage){memoryOnly=true;reports=freshSeed();return;}
+  try{
+    const r=await window.storage.get(KEY,true);
+    reports=JSON.parse(r.value);
+    if(!Array.isArray(reports)||!reports.length) throw new Error("empty");
+  }catch(e){
+    reports=freshSeed();
+    try{await window.storage.set(KEY,JSON.stringify(reports),true);}catch(_){memoryOnly=true;}
+  }
+  reports.forEach(r=>{r.same=Number(r.same)||0;});
+}
+async function saveReports(){
+  if(memoryOnly||!window.storage) return true;
+  try{await window.storage.set(KEY,JSON.stringify(reports),true);return true;}
+  catch(e){return false;}
+}
+async function loadMyVotes(){
+  if(!window.storage) return;
+  try{myVotes=new Set(JSON.parse((await window.storage.get(VOTES_KEY,false)).value));}catch(e){myVotes=new Set();}
+}
+async function saveMyVotes(){
+  if(!window.storage) return;
+  try{await window.storage.set(VOTES_KEY,JSON.stringify([...myVotes]),false);}catch(e){}
+}
+
+/* ---------- helpers ---------- */
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rupees=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+function shortRupees(n){
+  n=Number(n||0);
+  if(n>=10000000) return "₹"+(n/10000000).toFixed(1).replace(/\.0$/,"")+" cr";
+  if(n>=100000) return "₹"+(n/100000).toFixed(1).replace(/\.0$/,"")+" L";
+  if(n>=1000) return "₹"+Math.round(n/1000)+"k";
+  return "₹"+n;
+}
+function monthLabel(m){
+  if(!m) return "Date not given";
+  const [y,mm]=m.split("-");
+  const names=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  return (names[Number(mm)-1]||"")+" "+y;
+}
+function fill(sel,items,placeholder){
+  sel.innerHTML=(placeholder?`<option value="">${esc(placeholder)}</option>`:"")+
+    items.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");
+}
+
+/* ---------- filters ---------- */
+const q={state:"",city:"",area:"",dept:"",sort:"new"};
+function filtered(){
+  let out=reports.filter(r=>
+    (!q.state||r.state===q.state)&&
+    (!q.city||r.city===q.city)&&
+    (!q.dept||r.dept===q.dept)&&
+    (!q.area||(r.area+" "+r.service).toLowerCase().includes(q.area.toLowerCase()))
+  );
+  if(q.sort==="same") out.sort((a,b)=>(b.same||0)-(a.same||0)||b.ts-a.ts);
+  else if(q.sort==="high") out.sort((a,b)=>b.amount-a.amount);
+  else if(q.sort==="low") out.sort((a,b)=>a.amount-b.amount);
+  else out.sort((a,b)=>b.ts-a.ts);
+  return out;
+}
+
+/* ---------- render ---------- */
+function renderStats(){
+  const total=reports.reduce((s,r)=>s+Number(r.amount||0),0);
+  const byDept={};reports.forEach(r=>byDept[r.dept]=(byDept[r.dept]||0)+1);
+  const top=Object.entries(byDept).sort((a,b)=>b[1]-a[1])[0];
+  const cities=new Set(reports.map(r=>r.city.trim().toLowerCase()));
+  statCount.textContent=reports.length;
+  statAmount.textContent=shortRupees(total);
+  statDept.textContent=top?top[0].split(/[/(]/)[0].trim():"—";
+  statDept.style.fontSize=top&&top[0].length>18?"15px":"";
+  statCity.textContent=cities.size;
+}
+function card(r){
+  const paid=r.outcome==="paid";
+  const n=Number(r.same)||0;
+  const voted=myVotes.has(String(r.id));
+  const open=expanded.has(String(r.id));
+  const stampText=paid?"No receipt issued":r.outcome==="asked"?"Payment refused":r.outcome==="refused-got"?"Refused · work done":"Refused · work blocked";
+  return `<article class="stub rec">
+    <div class="top">
+      <div>
+        <div class="ref">${esc(r.ref)}</div>
+        <h3>${esc(r.service)}</h3>
+        <p class="where">${esc(r.area)}, ${esc(r.city)} · ${esc(r.state)}</p>
+        <span class="tag">${esc(r.dept)}</span>
+        <span class="tag">${esc(monthLabel(r.month))}</span>
+        ${r.delay?`<span class="tag">Waited ${esc(r.delay)}</span>`:""}
+        ${r.demo?`<span class="tag demo">Sample</span>`:""}
+        ${r.atts?`<span class="tag proof">Proof attached</span>`:""}
+      </div>
+      <div class="stamp ${paid?"":"blue"}">${esc(stampText)}</div>
+    </div>
+    <div class="amt">${esc(rupees(r.amount))}<small>${paid?"Paid, nothing on paper":"Amount demanded"}</small></div>
+    ${r.story?`<p class="story${open?"":" clip"}">${esc(r.story)}</p>`:""}
+    ${open?detailPanel(r):""}
+    ${r.atts?`<div class="atts">${Array.from({length:r.atts},(_,i)=>
+      `<button class="att" data-att="${ATT_PREFIX}${esc(r.id)}:${i}" aria-label="Open proof ${i+1}">Loading</button>`).join("")}</div>`:""}
+    <div class="foot">
+      <button class="metoo${voted?" on":""}" data-id="${esc(r.id)}" aria-pressed="${voted}">
+        ${voted?"You confirmed this":"Same here"} <b>${n}</b>
+      </button>
+      <button class="support" data-fund="${esc(r.id)}">${r.verified?"Support this case":"Support"}</button>
+      <button class="more" data-more="${esc(r.id)}" aria-expanded="${open}">${open?"Show less":"See more details"}</button>
+      <button class="legal" data-legal="${esc(r.id)}">Get legal details</button>
+    </div>
+  </article>`;
+}
+
+function detailPanel(r){
+  const sameOffice=reports.filter(x=>x.dept===r.dept&&x.city.toLowerCase()===r.city.toLowerCase());
+  const avg=Math.round(sameOffice.reduce((s,x)=>s+Number(x.amount||0),0)/sameOffice.length);
+  const others=sameOffice.length-1;
+  return `<div class="detail">
+    <dl>
+      <dt>Reference</dt><dd>${esc(r.ref)}</dd>
+      <dt>Department</dt><dd>${esc(r.dept)}</dd>
+      <dt>Office</dt><dd>${esc(r.area)}</dd>
+      <dt>Place</dt><dd>${esc(r.city)}, ${esc(r.state)}</dd>
+      <dt>Needed</dt><dd>${esc(r.service)}</dd>
+      <dt>Amount</dt><dd>${esc(rupees(r.amount))}</dd>
+      <dt>When</dt><dd>${esc(monthLabel(r.month))}</dd>
+      <dt>Wait</dt><dd>${esc(r.delay||"Not recorded")}</dd>
+      <dt>Outcome</dt><dd>${esc(OUTCOMES[r.outcome]||"Not recorded")}</dd>
+      <dt>Proof</dt><dd>${r.atts?`${r.atts} image${r.atts>1?"s":""} attached`:"None attached"}</dd>
+      <dt>Confirmed by</dt><dd>${Number(r.same)||0} ${(Number(r.same)||0)===1?"person who faced the same thing":"people who faced the same thing"}</dd>
+      <dt>Case fund</dt><dd>${r.verified
+        ? `${esc(rupees(Number(r.raised)||0))} raised of ${esc(rupees(Number(r.goal)||0))}`
+        : "Not open — report awaiting verification"}</dd>
+      <dt>Filed</dt><dd>${new Date(r.ts).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})}</dd>
+    </dl>
+    <p class="pattern">${others>0
+      ? `${others} other report${others>1?"s":""} from the same department in ${esc(r.city)}. Average amount across all ${sameOffice.length}: <strong>${esc(rupees(avg))}</strong>.`
+      : `This is the only report so far from this department in ${esc(r.city)}. One report is a story. Several become a pattern.`}</p>
+  </div>`;
+}
+function render(){
+  renderStats();
+  const rows=filtered();
+  resultCount.textContent=rows.length===reports.length
+    ? `Showing all ${reports.length} reports`
+    : `Showing ${rows.length} of ${reports.length} reports`;
+  list.innerHTML=rows.length?rows.map(card).join("")
+    :`<div class="empty"><h3>Nothing filed here yet</h3><p>No report matches these filters. Clear them, or file the first one for this area.</p><button class="btn" onclick="document.getElementById('openForm').click()">File a report</button></div>`;
+  // city dropdown follows the chosen state
+  const pool=q.state?reports.filter(r=>r.state===q.state):reports;
+  const cities=[...new Set(pool.map(r=>r.city))].sort();
+  const keep=q.city;
+  fill(qCity,cities,"All cities");
+  qCity.value=cities.includes(keep)?keep:(q.city="",""); 
+  cityList.innerHTML=[...new Set(reports.map(r=>r.city))].sort().map(c=>`<option value="${esc(c)}">`).join("");
+  hydrateAtts(rows.filter(r=>r.atts));
+}
+
+/* ---------- wiring ---------- */
+const $=id=>document.getElementById(id);
+const panel=$("panel"),list=$("list"),resultCount=$("resultCount"),cityList=$("cityList");
+const statCount=$("statCount"),statAmount=$("statAmount"),statDept=$("statDept"),statCity=$("statCity");
+const qState=$("q-state"),qCity=$("q-city"),qArea=$("q-area"),qDept=$("q-dept"),qSort=$("q-sort");
+
+fill($("f-state"),STATES,"Choose a state");
+fill($("f-dept"),DEPTS,"Choose a department");
+fill(qState,STATES,"All states");
+fill(qDept,DEPTS,"All departments");
+
+function openPanel(){panel.hidden=false;$("f-state").focus();panel.scrollIntoView({behavior:"smooth",block:"start"});}
+$("openForm").onclick=openPanel;
+$("openForm2").onclick=openPanel;
+$("cancel").onclick=()=>{panel.hidden=true;$("err").textContent="";};
+
+qState.onchange=e=>{q.state=e.target.value;q.city="";render();};
+qCity.onchange=e=>{q.city=e.target.value;render();};
+qDept.onchange=e=>{q.dept=e.target.value;render();};
+qSort.onchange=e=>{q.sort=e.target.value;render();};
+let t;qArea.oninput=e=>{clearTimeout(t);t=setTimeout(()=>{q.area=e.target.value.trim();render();},180);};
+$("clearFilters").onclick=()=>{Object.assign(q,{state:"",city:"",area:"",dept:"",sort:"new"});
+  qState.value="";qArea.value="";qDept.value="";qSort.value="new";render();};
+
+function renderThumbs(){
+  $("thumbs").innerHTML=pendingAtts.map((src,i)=>
+    `<figure><img src="${src}" alt="Image ${i+1} you are about to attach">
+     <button type="button" data-drop="${i}" aria-label="Remove image ${i+1}">×</button></figure>`).join("");
+}
+$("thumbs").onclick=e=>{
+  const b=e.target.closest("[data-drop]");
+  if(!b) return;
+  pendingAtts.splice(Number(b.dataset.drop),1);
+  renderThumbs();
+};
+$("f-files").onchange=async e=>{
+  const picked=[...e.target.files];
+  e.target.value="";
+  $("err").textContent="";
+  for(const f of picked){
+    if(pendingAtts.length>=3){$("err").textContent="Three images is the limit. Remove one to add another.";break;}
+    if(f.type.startsWith("video/")){
+      $("err").textContent="Video is too large to store here. Attach a still frame from the video instead.";continue;}
+    if(!f.type.startsWith("image/")){
+      $("err").textContent="Attach an image — a photo or a scan.";continue;}
+    try{pendingAtts.push(await shrink(f));}
+    catch(err){$("err").textContent="That file could not be read as an image. Try a JPG or PNG.";}
+  }
+  renderThumbs();
+};
+
+list.onclick=async ev=>{
+  const slot=ev.target.closest(".att");
+  if(slot&&slot.classList.contains("has")){
+    $("boxImg").src=attCache[slot.dataset.att];
+    $("lightbox").hidden=false;$("closeBox").focus();
+    return;
+  }
+  const moreBtn=ev.target.closest("[data-more]");
+  if(moreBtn){
+    const id=moreBtn.dataset.more;
+    expanded.has(id)?expanded.delete(id):expanded.add(id);
+    render();
+    return;
+  }
+  const fundBtn=ev.target.closest("[data-fund]");
+  if(fundBtn){
+    const rec=reports.find(r=>String(r.id)===fundBtn.dataset.fund);
+    if(rec) openFund(rec);
+    return;
+  }
+  const legalBtn=ev.target.closest("[data-legal]");
+  if(legalBtn){
+    const rec=reports.find(r=>String(r.id)===legalBtn.dataset.legal);
+    if(rec) openLegal(rec);
+    return;
+  }
+  const btn=ev.target.closest(".metoo");
+  if(!btn) return;
+  const id=btn.dataset.id;
+  const rec=reports.find(r=>String(r.id)===id);
+  if(!rec) return;
+  if(myVotes.has(id)){myVotes.delete(id);rec.same=Math.max(0,(Number(rec.same)||0)-1);}
+  else{myVotes.add(id);rec.same=(Number(rec.same)||0)+1;}
+  render();
+  await Promise.all([saveReports(),saveMyVotes()]);
+};
+
+function openFund(r){
+  const raised=Number(r.raised)||0, goal=Number(r.goal)||0;
+  const pct=goal?Math.min(100,Math.round(raised/goal*100)):0;
+  const body=r.verified?`
+    <section>
+      <h3>Raised so far</h3>
+      <p class="raised">${esc(rupees(raised))} <span>of ${esc(rupees(goal))}</span></p>
+      <div class="track"><div class="fill" style="width:${pct}%"></div></div>
+      <p class="sub" style="margin:0">${pct}% funded · ${esc(rupees(Math.max(0,goal-raised)))} still needed</p>
+    </section>
+
+    <section>
+      <h3>What the money pays for</h3>
+      <table class="ledger">
+        <tr><td>RTI applications on the file, plus postage and certified copies</td><td>${esc(rupees(600))}</td></tr>
+        <tr><td>Appeal under the state service guarantee law, drafting and filing</td><td>${esc(rupees(1400))}</td></tr>
+        <tr><td>Two hours of a lawyer's time to advise the person who reported</td><td>${esc(rupees(4000))}</td></tr>
+      </table>
+      <p>Nothing is paid to the person who filed the report. Money is spent by the trust that runs this site, against receipts, and every rupee is published in a monthly statement with the reference number it was spent on.</p>
+      <p>If this case is dropped or the reporter withdraws, contributors are asked whether to refund or move the balance to the general legal fund. Nothing moves without being asked.</p>
+    </section>
+
+    <section>
+      <h3 class="blue">Choose an amount</h3>
+      <div class="tiers">
+        <button class="tier" data-pledge="50" data-case="${esc(r.id)}"><b>₹50</b><span>File one RTI on this file<small>Asks which officer holds it and why it is delayed</small></span></button>
+        <button class="tier" data-pledge="500" data-case="${esc(r.id)}"><b>₹500</b><span>Certified copies and a formal appeal<small>Puts the delay on the record with a deadline</small></span></button>
+        <button class="tier" data-pledge="2000" data-case="${esc(r.id)}"><b>₹2,000</b><span>An hour of a lawyer's time<small>Advice before the reporter files anything</small></span></button>
+      </div>
+    </section>`
+  :`
+    <section>
+      <h3>This case cannot take money yet</h3>
+      <div class="locked">
+        <p style="margin:0 0 10px"><strong>Funding opens only after a report is verified.</strong> A moderator checks the office exists, the service is real, the amount is plausible, and any proof attached matches the story. Until then this case can be confirmed and shared, but not funded.</p>
+        <p style="margin:0">This is deliberate. A site that lets any anonymous report collect money immediately becomes a place to invent stories for cash, and one fake case would discredit every real one on the site.</p>
+      </div>
+    </section>
+    <section>
+      <h3 class="blue">What helps right now</h3>
+      <ul>
+        <li>Press <strong>Same here</strong> if this happened to you at the same office. Confirmations are what move a report into the verification queue.</li>
+        <li>File your own report for that office. Several reports about one counter are far harder to dismiss than one.</li>
+        <li>Contribute to the general legal fund instead, which pays for RTIs and lawyers across every verified case.</li>
+      </ul>
+    </section>`;
+
+  $("sheetDoc").innerHTML=`
+    <p class="demo-flag">Prototype — no payment is taken and no money moves</p>
+    <p class="sub">Case fund · ${esc(r.ref)}</p>
+    <h2>${esc(r.service)}, ${esc(r.city)}</h2>
+    <p class="sub">${esc(r.dept)} · ${esc(r.area)}</p>
+    ${body}
+    <p class="fine">Money for this case would be collected by the registered trust that runs this site, not by the person who reported and not by any individual. Contributions are not tax deductible unless the trust holds 80G registration, and contributions from outside India cannot be accepted at all without registration under the Foreign Contribution (Regulation) Act, 2010. Funding a case does not guarantee any outcome, and no one here can promise an investigation, only that the steps listed above will be paid for and published.</p>`;
+  $("sheet").hidden=false;
+  $("closeSheet").focus();
+}
+
+$("sheetDoc").onclick=async e=>{
+  const t=e.target.closest("[data-pledge]");
+  if(!t) return;
+  const amt=Number(t.dataset.pledge);
+  const rec=reports.find(r=>String(r.id)===t.dataset.case);
+  if(!rec) return;
+  if(!confirm(`This is a prototype. No payment screen opens and no money is taken.\n\nAdd a demonstration pledge of ${rupees(amt)} to this case?`)) return;
+  rec.raised=(Number(rec.raised)||0)+amt;
+  await saveReports();
+  openFund(rec);
+  render();
+};
+
+function openLegal(r){
+  const s=stateBody(r.state);
+  const route=routeFor(r.dept,r.state);
+  const paid=r.outcome==="paid";
+  const central=CENTRAL_DEPTS.includes(r.dept);
+  $("sheetDoc").innerHTML=`
+    <p class="sub">Legal reference · ${esc(r.ref)}</p>
+    <h2>${esc(r.dept)}, ${esc(r.state)}</h2>
+    <p class="sub">General information, not legal advice</p>
+
+    <section>
+      <h3>What the law calls this</h3>
+      <p>A public servant who takes or asks for money to do a job they are already paid to do commits an offence under <span class="cite">section 7 of the Prevention of Corruption Act, 1988</span>, as amended in 2018. It carries three to seven years in prison and a fine.</p>
+      <p>Where an agent, tout or middleman takes the money instead, <span class="cite">section 7A</span> covers them. Where the official threatened you or held your work hostage, <span class="cite">section 308 of the Bharatiya Nyaya Sanhita, 2023</span> (extortion) can apply on top.</p>
+    </section>
+
+    <section>
+      <h3>${paid?"Read this part first":"If you are asked again"}</h3>
+      <p>Since 2018, giving a bribe is itself an offence under <span class="cite">section 8</span>. But the section has a proviso that matters to you: a person who was <em>compelled</em> to pay is not liable, provided they report it to a law enforcement authority <strong>within seven days</strong>.</p>
+      <p>${paid
+        ? "That window is short and it starts from the day you paid. If it has passed, reporting is still the right thing to do and prosecution of a coerced payer is uncommon, but you should speak to a lawyer before filing rather than after."
+        : "You have not paid, which puts you in the strongest position. Call the anti-corruption body first and let them set a trap with marked notes. A complaint made before the money changes hands is the one that convicts."}</p>
+    </section>
+
+    <section>
+      <h3>Where a complaint about this office goes</h3>
+      ${s.tel&&!central?`<p class="tel">${esc(s.tel)}</p>`:""}
+      <ul>${route.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>
+      <p>Complaints work better in writing, with the date, the office, what you needed and what was asked. Keep a stamped copy or an acknowledgement number.</p>
+    </section>
+
+    <section>
+      <h3 class="blue">The quieter route that often works</h3>
+      <p>Many people do not want a criminal case. They want the work done. Two tools usually move a stuck file without confronting anyone:</p>
+      <ul>
+        <li><strong>An RTI application</strong> under the Right to Information Act, 2005. Ten rupees, and the office must reply in 30 days. Asking "what is the current status of file number X, and which officer is it with" makes the delay official and traceable. If no reply comes, the first appeal goes to the department's appellate officer within 30 days.</li>
+        ${s.act?`<li><strong>${esc(s.act)}</strong>. This law fixes a time limit for the service you needed and names an appeal officer. Miss the deadline and the officer can be fined. Appeal under it rather than starting again.</li>`
+        :`<li><strong>Your state's Right to Public Services Act</strong>, if it has one — most states do. These laws fix a time limit for each service and name an appeal officer who can be penalised for delay.</li>`}
+        <li><strong>CPGRAMS</strong> at pgportal.gov.in, which tracks the grievance and forces a recorded reply.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Before you go further</h3>
+      <ul>
+        <li>Write down what happened while it is fresh: date, time, office, counter, what was said, what was asked. Contemporaneous notes carry weight.</li>
+        <li><span class="cite">Section 17A</span> requires prior approval before a public servant is investigated for acts in the discharge of duty. This is why complaints stall. It does not apply where the officer is caught accepting money on the spot, which is why a trap is the stronger route.</li>
+        <li>Whistleblower protection in India is thin. If you fear retaliation at work or in your locality, get a lawyer before you file, not after.</li>
+      </ul>
+    </section>
+
+    <p class="fine">Written for general understanding as of 2026. Laws are amended, offices are renamed and helpline numbers change — confirm on the official state or CVC website before you rely on any contact here. This is not legal advice and this site is not a law firm. For your own situation, see <a href="legal-help.html">Legal help</a>, which covers free legal aid under the Legal Services Authorities Act and how to reach an advocate.</p>`;
+  $("sheet").hidden=false;
+  $("closeSheet").focus();
+}
+function closeSheet(){$("sheet").hidden=true;}
+$("closeSheet").onclick=closeSheet;
+$("sheet").onclick=e=>{if(e.target.id==="sheet")closeSheet();};
+
+function closeBox(){$("lightbox").hidden=true;$("boxImg").removeAttribute("src");}
+$("closeBox").onclick=closeBox;
+$("lightbox").onclick=e=>{if(e.target.id==="lightbox")closeBox();};
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Escape") return;
+  if(!$("lightbox").hidden) closeBox();
+  else if(!$("sheet").hidden) closeSheet();
+});
+
+$("f-story").oninput=e=>{$("counter").textContent=`${e.target.value.length} / 900`;};
+
+$("form").onsubmit=async ev=>{
+  ev.preventDefault();
+  const g=id=>$(id).value.trim();
+  const rec={
+    state:g("f-state"),city:g("f-city"),area:g("f-area"),dept:g("f-dept"),
+    service:g("f-service"),amount:Number(g("f-amount")),month:g("f-month"),
+    delay:g("f-delay"),story:g("f-story"),
+    outcome:document.querySelector('input[name=outcome]:checked').value
+  };
+  const missing=["state","city","area","dept","service"].find(k=>!rec[k]);
+  if(missing) return void($("err").textContent="Fill in the state, city, area, department and what you needed.");
+  if(!(rec.amount>=0)||!g("f-amount")) return void($("err").textContent="Enter the amount in rupees. Put 0 if no figure was named.");
+  if(!$("f-agree").checked) return void($("err").textContent="Tick the box to confirm the report is true and names no one.");
+  $("err").textContent="";
+
+  const n=reports.length+109;
+  rec.id=Date.now();
+  rec.ref="BR-2026-"+String(n).padStart(6,"0");
+  rec.ts=Date.now();
+  rec.same=0;
+  rec.verified=false;
+  rec.goal=0;
+  rec.raised=0;
+  rec.atts=pendingAtts.length;
+  reports.push(rec);
+  const ok=await saveReports();
+  await saveAtts(rec.id,pendingAtts);
+  pendingAtts=[];renderThumbs();
+  $("form").reset();$("counter").textContent="0 / 900";
+  panel.hidden=true;
+  Object.assign(q,{state:"",city:"",area:"",dept:"",sort:"new"});
+  qState.value="";qArea.value="";qDept.value="";qSort.value="new";
+  render();
+  list.firstElementChild?.scrollIntoView({behavior:"smooth",block:"center"});
+  if(!ok) resultCount.textContent="Report added, but it could not be saved for other readers. It will disappear on reload.";
+};
+
+$("reset").onclick=async()=>{
+  if(!confirm("Delete every report on this page and put the samples back?")) return;
+  reports=freshSeed();myVotes=new Set();
+  await Promise.all([saveReports(),saveMyVotes()]);
+  render();
+};
+
+(async()=>{await Promise.all([loadReports(),loadMyVotes()]);render();})();
+</script>

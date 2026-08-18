@@ -1,0 +1,416 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal help — Bina Raseed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Karla:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#E3E9E2;--stub:#F7F9F4;--ink:#14231C;--muted:#65786D;
+  --stamp:#B4232A;--seal:#1F3A6E;--line:#C3CFC4;
+  --display:"Bitter",Georgia,serif;--body:"Karla","Helvetica Neue",Arial,sans-serif;--data:"Courier Prime","Courier New",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 28px;background-attachment:fixed}
+a{color:var(--seal)}
+:focus-visible{outline:2.5px solid var(--stamp);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+
+header{border-bottom:2px solid var(--ink);background:var(--paper)}
+.bar{display:flex;align-items:center;gap:14px;padding:14px 0}
+.seal{width:38px;height:38px;border:2px solid var(--seal);border-radius:50%;display:grid;place-items:center;
+  font-family:var(--data);font-size:9px;font-weight:700;color:var(--seal);letter-spacing:.5px;line-height:1;flex:none}
+.wordmark{font-family:var(--display);font-size:21px;font-weight:700;margin:0}
+.wordmark span{display:block;font-family:var(--data);font-size:10px;font-weight:400;letter-spacing:1.6px;
+  text-transform:uppercase;color:var(--muted);margin-top:2px}
+.menu{display:flex;flex-wrap:wrap;border-top:1.5px solid var(--line)}
+.menu a{padding:11px 16px;font-family:var(--data);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;
+  text-decoration:none;color:var(--muted);border-right:1.5px solid var(--line)}
+.menu a:hover{background:var(--stub);color:var(--ink)}
+.menu a.on{background:var(--ink);color:var(--stub)}
+
+.stub{position:relative;background:var(--stub);border:1.5px solid var(--line);padding:26px 26px 26px 42px;margin-bottom:26px}
+.stub::before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;
+  background-image:radial-gradient(circle 3.2px at 8px 7px,var(--paper) 3.2px,transparent 3.4px);
+  background-size:16px 14px;background-repeat:repeat-y;border-right:1.5px dashed var(--line)}
+
+.hero{padding:34px 0 6px}
+.eyebrow{font-family:var(--data);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(27px,5vw,40px);line-height:1.08;letter-spacing:-1px;margin:0 0 12px}
+h1 em{font-style:normal;color:var(--seal)}
+.lead{color:var(--muted);margin:0 0 26px;max-width:58ch}
+h2{font-family:var(--display);font-size:23px;margin:0 0 4px}
+h3{font-family:var(--data);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--stamp);margin:22px 0 8px}
+h3.blue{color:var(--seal)}
+h3:first-of-type{margin-top:0}
+.sub{font-family:var(--data);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin-bottom:8px}
+
+.call{display:flex;gap:18px;align-items:center;border:1.5px solid var(--ink);background:#fff;padding:16px 18px;margin-bottom:14px;flex-wrap:wrap}
+.call .num{font-family:var(--data);font-weight:700;font-size:30px;letter-spacing:1px;color:var(--stamp);flex:none}
+.call .num.blue{color:var(--seal)}
+.call div{flex:1;min-width:200px;font-size:14.5px}
+.call strong{display:block;font-size:16px;margin-bottom:2px}
+.call small{color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.wide{grid-column:1/-1}
+label{font-family:var(--data);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+label .req{color:var(--stamp)}
+input,select,textarea{font-family:var(--body);font-size:15px;color:var(--ink);background:#fff;
+  border:1.5px solid var(--line);border-bottom:1.5px solid var(--ink);padding:10px 11px;width:100%;border-radius:0}
+textarea{resize:vertical;min-height:100px}
+.hint{font-size:12.5px;color:var(--muted)}
+fieldset{border:1.5px solid var(--line);background:#fff;padding:16px 18px;margin:0}
+legend{font-family:var(--data);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);padding:0 7px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin-bottom:11px;
+  font-family:var(--body);letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+.check:last-child{margin-bottom:0}
+.check input{width:auto;margin-top:3px;accent-color:var(--seal);flex:none}
+.check small{display:block;color:var(--muted);font-size:13px}
+button{font-family:var(--body);font-size:15px;cursor:pointer}
+.btn{background:var(--seal);color:var(--stub);border:none;padding:12px 20px;font-weight:700}
+.btn:hover{background:var(--ink)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:10px 17px;font-weight:700}
+.btn-ghost:hover{background:var(--ink);color:var(--stub)}
+.actions{display:flex;gap:14px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.error{color:var(--stamp);font-size:14.5px;font-weight:700}
+
+.verdict{margin-top:18px;border:1.5px solid var(--ink);padding:18px 20px;background:var(--paper)}
+.verdict[hidden]{display:none}
+.verdict .flag{font-family:var(--data);font-weight:700;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;
+  display:inline-block;padding:5px 9px;margin-bottom:11px;color:var(--stub);background:var(--seal)}
+.verdict .flag.maybe{background:var(--muted)}
+.verdict p:last-child{margin-bottom:0}
+
+.code{font-family:var(--data);font-weight:700;font-size:clamp(23px,6vw,32px);letter-spacing:3px;color:var(--seal);
+  border:2px dashed var(--seal);padding:18px;text-align:center;margin:6px 0 14px;background:var(--paper)}
+.warn{border-left:4px solid var(--stamp);background:rgba(180,35,42,.06);padding:12px 15px;margin:0 0 20px;font-size:14.5px}
+.warn.blue{border-color:var(--seal);background:rgba(31,58,110,.06)}
+.demo-flag{background:var(--seal);color:var(--stub);font-family:var(--data);font-weight:700;font-size:10.5px;
+  letter-spacing:1.4px;text-transform:uppercase;padding:9px 13px;margin:0 0 20px}
+.empty-panel{border:1.5px dashed var(--line);padding:20px;background:var(--paper);font-size:14.5px}
+.lookup{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.lookup .field{flex:1;min-width:200px}
+.result{margin-top:16px;border-top:1.5px dashed var(--line);padding-top:16px}
+.result dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:0}
+.result dt{font-family:var(--data);font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.result dd{margin:0;font-size:14.5px}
+footer{border-top:2px solid var(--ink);padding:24px 0 44px;font-size:13.5px;color:var(--muted)}
+footer p{max-width:70ch;margin:0 0 10px}
+[hidden]{display:none!important}
+@media (max-width:720px){.grid{grid-template-columns:1fr}.stub{padding:20px 18px 20px 34px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header>
+  <div class="wrap bar">
+    <div class="seal">BR</div>
+    <h2 class="wordmark">Bina Raseed<span>Legal help</span></h2>
+  </div>
+  <nav class="wrap menu">
+    <a href="bina-raseed.html">Public record</a>
+    <a href="file-privately.html">File privately</a>
+    <a class="on" href="legal-help.html">Legal help</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Free aid first · Paid help second</p>
+    <h1>Most people here <em>do not need to pay a lawyer</em>.</h1>
+    <p class="lead">India runs a free legal aid system that almost nobody uses, because almost nobody knows it exists. Start there. If it does not cover you, this page will pass your request to an advocate on our panel.</p>
+  </section>
+
+  <section class="stub">
+    <h2>Free legal aid, paid for by the state</h2>
+    <p class="sub">Legal Services Authorities Act, 1987</p>
+
+    <div class="call">
+      <span class="num">15100</span>
+      <div><strong>NALSA legal aid helpline</strong>
+      Toll free, in your own language. You are put through to the legal services authority for your district, and can speak to a panel lawyer.
+      <small>National Legal Services Authority · nalsa.gov.in</small></div>
+    </div>
+
+    <div class="call">
+      <span class="num blue">14454</span>
+      <div><strong>Tele-Law, for advice before a case starts</strong>
+      Advice by phone or video with a panel lawyer, also available at any Common Service Centre and through the Tele-Law app. Free for anyone eligible under section 12; a nominal fee otherwise.
+      <small>Department of Justice · tele-law.in</small></div>
+    </div>
+
+    <h3>Where to walk in</h3>
+    <p>Every district court has a <strong>District Legal Services Authority</strong> with a front office, and most taluka courts have a committee. High Courts have their own legal services committee. You can apply in person, by post, or through the NALSA portal, and there is no fee for the application itself.</p>
+
+    <h3 class="blue">What free aid actually covers</h3>
+    <p>Not just a courtroom lawyer. It includes advice on a legal problem, drafting, and help claiming benefits under government schemes — which is often exactly what a stuck file needs. You can apply at any stage, even at appeal, and you can ask for a particular lawyer.</p>
+  </section>
+
+  <section class="stub">
+    <h2>Are you eligible for free aid?</h2>
+    <p class="sub">Section 12, Legal Services Authorities Act</p>
+    <p>Tick anything that applies. Nothing is stored and nothing is sent.</p>
+    <fieldset>
+      <legend>Any of these</legend>
+      <label class="check"><input type="checkbox" class="elig"><span>I am a member of a Scheduled Caste or Scheduled Tribe</span></label>
+      <label class="check"><input type="checkbox" class="elig"><span>I am a woman, or the person needing help is a child</span></label>
+      <label class="check"><input type="checkbox" class="elig"><span>I am a person with a disability</span></label>
+      <label class="check"><input type="checkbox" class="elig"><span>I am an industrial workman</span></label>
+      <label class="check"><input type="checkbox" class="elig"><span>I am in custody, or in a protective home, juvenile home or psychiatric facility</span></label>
+      <label class="check"><input type="checkbox" class="elig"><span>I am a victim of trafficking or forced labour</span></label>
+      <label class="check"><input type="checkbox" class="elig"><span>I have been hit by a disaster, ethnic violence, caste atrocity, flood, drought or earthquake</span></label>
+      <label class="check"><input type="checkbox" id="e-income"><span>My yearly household income is low<small>The limit is fixed by each state, and is commonly somewhere between one and three lakh rupees. Higher limits apply for Supreme Court matters. Your district authority will tell you the exact figure.</small></span></label>
+    </fieldset>
+    <div class="actions"><button class="btn" id="checkBtn">Check</button>
+      <button class="btn-ghost" id="clearElig">Clear</button></div>
+    <div class="verdict" id="verdict" hidden></div>
+  </section>
+
+  <section class="stub">
+    <h2>Hire an advocate through us</h2>
+    <p class="sub">No listings, no ratings, no commission</p>
+
+    <div class="warn blue"><strong>Why there is no list of lawyers on this page.</strong> Under Rule 36 of the Bar Council of India Rules, an advocate may not solicit work or advertise, directly or indirectly. Courts have held that platforms which list lawyers in categories, rank them and let users filter and pick amount to indirect solicitation — and the platforms themselves have been pulled into those proceedings. So this site does not run a lawyer marketplace. It takes your request and passes it to a panel advocate, and it takes no share of any fee.</div>
+
+    <h3>How a referral works here</h3>
+    <ul>
+      <li>You describe the problem below and say what you can afford.</li>
+      <li>The request goes to advocates who have joined our panel for anti-corruption and public-services matters.</li>
+      <li>One of them contacts you directly. Any fee is agreed between you and that advocate, in writing, before work starts.</li>
+      <li>This site is not a party to that agreement, takes no commission, and cannot promise any outcome.</li>
+    </ul>
+
+    <h3 class="blue">The panel</h3>
+    <div class="empty-panel"><strong>No advocates are on the panel yet.</strong> Advocates who want to join can write to the address in the footer with their enrolment number and State Bar Council. Panel members are listed only by name, enrolment number, areas of practice and languages — the information Rule 36 permits after the 2008 amendment — with no ratings, no rankings and no ordering by anything but the alphabet.</div>
+  </section>
+
+  <section class="stub" id="formCard">
+    <p class="demo-flag">Prototype — stored only in this browser, on this device</p>
+    <h2>Ask for legal help</h2>
+    <p class="sub">Free aid or panel advocate</p>
+
+    <form id="form" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="f-state">State or UT <span class="req">*</span></label>
+          <select id="f-state" required></select>
+        </div>
+        <div class="field">
+          <label for="f-city">City or town <span class="req">*</span></label>
+          <input id="f-city" placeholder="Ahmedabad" required>
+        </div>
+        <div class="field">
+          <label for="f-dept">Which department is involved?</label>
+          <select id="f-dept"></select>
+        </div>
+        <div class="field">
+          <label for="f-lang">Language you are comfortable in</label>
+          <input id="f-lang" placeholder="Gujarati, Hindi">
+        </div>
+        <div class="field">
+          <label for="f-need">What do you need <span class="req">*</span></label>
+          <select id="f-need">
+            <option value="advice">Advice on what my options are</option>
+            <option value="rti">Help filing an RTI or an appeal</option>
+            <option value="complaint">Help making a complaint to the ACB or vigilance</option>
+            <option value="defend">I am facing action and need to defend myself</option>
+            <option value="court">A case is already in court</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-pay">What you can afford <span class="req">*</span></label>
+          <select id="f-pay">
+            <option value="aid">I think I qualify for free legal aid</option>
+            <option value="small">I can pay a small fixed fee</option>
+            <option value="normal">I can pay normal professional fees</option>
+            <option value="unsure">I do not know yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-urgency">How urgent</label>
+          <select id="f-urgency">
+            <option value="normal">No deadline yet</option>
+            <option value="weeks">Something is due in a few weeks</option>
+            <option value="days">There is a deadline within days</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-case">Case code, if you filed one here</label>
+          <input id="f-case" placeholder="BR-2026-000101 or PVT-7K3M-2QX9">
+          <span class="hint">Lets the advocate read the report without you retyping it.</span>
+        </div>
+        <div class="field wide">
+          <label for="f-story">What is the problem <span class="req">*</span></label>
+          <textarea id="f-story" maxlength="1500" placeholder="What you needed from the office, what was asked of you, what has happened since, and what you want to achieve."></textarea>
+          <span class="hint"><span id="counter">0 / 1500</span></span>
+        </div>
+        <div class="field wide">
+          <fieldset>
+            <legend>How to reach you</legend>
+            <div class="grid">
+              <div class="field">
+                <label for="f-contact">Phone or email <span class="req">*</span></label>
+                <input id="f-contact" placeholder="Required — an advocate cannot call an anonymous request">
+              </div>
+              <div class="field">
+                <label for="f-when">Safe time to call</label>
+                <input id="f-when" placeholder="Weekdays after 7pm">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="field wide">
+          <label class="check"><input type="checkbox" id="f-agree">
+            <span>I understand this site is not a law firm, gives no legal advice itself, takes no share of any fee, and that any engagement is between me and the advocate.</span></label>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit">Send the request</button>
+        <span class="error" id="err" role="alert"></span>
+      </div>
+    </form>
+  </section>
+
+  <section class="stub" id="doneCard" hidden>
+    <h2>Sent. Keep this code.</h2>
+    <p class="sub">Your reference for this request</p>
+    <div class="code" id="codeOut">————</div>
+    <div class="warn">The code cannot be recovered if you lose it. Write it down now.</div>
+    <p id="doneSummary"></p>
+    <div class="actions">
+      <button class="btn-ghost" id="copyCode">Copy the code</button>
+      <button class="btn-ghost" id="again">Send another request</button>
+    </div>
+  </section>
+
+  <section class="stub">
+    <h2>Check a request you sent</h2>
+    <p class="sub">Enter the code you were given</p>
+    <div class="lookup">
+      <div class="field"><label for="q-code">Request code</label><input id="q-code" placeholder="LEG-4T8P-K2WQ"></div>
+      <button class="btn" id="lookupBtn">Look it up</button>
+    </div>
+    <div id="lookupOut" class="result" hidden></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>This site does not practise law.</strong> Nothing on these pages is legal advice, and reading it creates no lawyer-client relationship. Only an advocate who has heard your full facts can advise you.</p>
+    <p><strong>Advocates:</strong> to join the panel, write with your enrolment number and State Bar Council. Panel entries carry no ratings, no rankings and no ordering except alphabetical, and the site takes no share of any fee — sharing fees with a non-advocate is not permitted, and neither is paying for referrals.</p>
+    <p><strong>Helplines and schemes change.</strong> Numbers here were checked in 2026 against NALSA and the Department of Justice. Confirm on nalsa.gov.in or tele-law.in before relying on them.</p>
+  </div>
+</footer>
+
+<script>
+const STATES=["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
+const DEPTS=["Police","Municipal corporation or nagar palika","Regional Transport Office (RTO)","Sub-Registrar / property registration","Revenue and land records","Electricity board","Water supply and sewerage","Public Works Department","Government hospital or health","Education","Food and civil supplies (ration)","Labour","Commercial tax / GST","Income tax","Passport office","Customs and excise","Courts and judiciary","Panchayat","Pollution control board","Fire department","Railways","Public sector bank","Other"];
+const NEEDS={advice:"Advice on options",rti:"RTI or appeal",complaint:"Complaint to ACB or vigilance",defend:"Defending against action",court:"Case already in court"};
+const PAY={aid:"Thinks they qualify for free aid",small:"Small fixed fee",normal:"Normal fees",unsure:"Not sure yet"};
+const KEY="bina-raseed-legalreq-v1";
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fill(sel,items,ph){sel.innerHTML=`<option value="">${esc(ph)}</option>`+items.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");}
+fill($("f-state"),STATES,"Choose a state");
+fill($("f-dept"),DEPTS,"Not sure or not listed");
+
+const ALPHABET="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function reqCode(){
+  const pick=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>ALPHABET[b%ALPHABET.length]).join("");
+  return `LEG-${pick(4)}-${pick(4)}`;
+}
+
+let requests=[],memoryOnly=false;
+async function load(){
+  if(!window.storage){memoryOnly=true;return;}
+  try{requests=JSON.parse((await window.storage.get(KEY,false)).value)||[];}catch(e){requests=[];}
+}
+async function save(){
+  if(memoryOnly||!window.storage) return true;
+  try{await window.storage.set(KEY,JSON.stringify(requests),false);return true;}catch(e){return false;}
+}
+
+/* Eligibility check */
+$("checkBtn").onclick=()=>{
+  const cats=[...document.querySelectorAll(".elig")].filter(c=>c.checked).length;
+  const income=$("e-income").checked;
+  const v=$("verdict");v.hidden=false;
+  if(cats){
+    v.innerHTML=`<span class="flag">You are covered</span>
+      <p>The categories you ticked are listed in section 12 of the Legal Services Authorities Act. For those categories there is <strong>no income test at all</strong> — a woman, a child, an SC or ST member, a person with a disability, an industrial workman or a person in custody qualifies regardless of what they earn.</p>
+      <p>Call <strong>15100</strong>, or walk into the District Legal Services Authority at your district court with an identity document and anything that shows the category applies. Ask for a panel lawyer for a matter against a government office.</p>`;
+  }else if(income){
+    v.innerHTML=`<span class="flag maybe">Probably, on income</span>
+      <p>Income-based aid depends on a limit set by your own state government, so nobody can tell you yes or no from this page. Call <strong>15100</strong> or ask the District Legal Services Authority for the current figure and the income proof they accept.</p>
+      <p>Even if you are above the limit, <strong>Tele-Law on 14454</strong> gives pre-litigation advice for a nominal fee, which is far less than a private consultation.</p>`;
+  }else{
+    v.innerHTML=`<span class="flag maybe">Probably not free aid</span>
+      <p>Nothing you ticked brings you inside section 12, so you would likely be paying for a lawyer. Two things are still worth doing before you spend money.</p>
+      <p>Call <strong>14454</strong> for Tele-Law advice at a nominal fee, and file an RTI on your stuck file first — a great many of these matters end there without a lawyer at all. If you still need one, send the request below.</p>`;
+  }
+  v.scrollIntoView({behavior:"smooth",block:"nearest"});
+};
+$("clearElig").onclick=()=>{
+  document.querySelectorAll(".elig").forEach(c=>c.checked=false);
+  $("e-income").checked=false;$("verdict").hidden=true;
+};
+
+$("f-story").oninput=e=>{$("counter").textContent=`${e.target.value.length} / 1500`;};
+
+$("form").onsubmit=async ev=>{
+  ev.preventDefault();
+  const g=id=>$(id).value.trim();
+  const rec={code:reqCode(),state:g("f-state"),city:g("f-city"),dept:g("f-dept"),lang:g("f-lang"),
+    need:g("f-need"),pay:g("f-pay"),urgency:g("f-urgency"),caseRef:g("f-case"),story:g("f-story"),
+    contact:g("f-contact"),callWhen:g("f-when"),status:"With the panel",ts:Date.now()};
+  if(!rec.state||!rec.city) return void($("err").textContent="Fill in the state and city, so the request reaches an advocate who practises there.");
+  if(!rec.story) return void($("err").textContent="Describe the problem. An advocate cannot act on an empty request.");
+  if(!rec.contact) return void($("err").textContent="A phone number or email is required here — unlike a report, a referral needs somebody to call.");
+  if(!$("f-agree").checked) return void($("err").textContent="Tick the last box to confirm you understand what this referral is.");
+  $("err").textContent="";
+
+  requests.push(rec);
+  const ok=await save();
+  $("codeOut").textContent=rec.code;
+  $("doneSummary").innerHTML=`Sent on ${new Date(rec.ts).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})}. `+
+    (rec.pay==="aid"
+      ? `You said you may qualify for free aid — do not wait for us. Call <strong>15100</strong> today as well, because the legal services authority can act faster than a panel referral.`
+      : `An advocate on the panel will contact you on what you gave. Agree any fee in writing before work begins.`)+
+    (ok?"":" <strong>It could not be saved, so it will disappear when you close this page.</strong>");
+  $("formCard").hidden=true;$("doneCard").hidden=false;
+  $("doneCard").scrollIntoView({behavior:"smooth",block:"start"});
+};
+
+$("copyCode").onclick=async()=>{
+  try{await navigator.clipboard.writeText($("codeOut").textContent);$("copyCode").textContent="Copied";
+    setTimeout(()=>$("copyCode").textContent="Copy the code",1600);}catch(e){$("copyCode").textContent="Copy it by hand";}
+};
+$("again").onclick=()=>{$("doneCard").hidden=true;$("formCard").hidden=false;$("form").reset();
+  $("counter").textContent="0 / 1500";$("formCard").scrollIntoView({behavior:"smooth",block:"start"});};
+
+$("lookupBtn").onclick=()=>{
+  const code=$("q-code").value.trim().toUpperCase();
+  const out=$("lookupOut");out.hidden=false;
+  const rec=requests.find(r=>r.code===code);
+  if(!rec){out.innerHTML=`<p><strong>No request on this device carries that code.</strong> Codes never contain the digit 0 or the letter O. A request sent from another browser cannot be reached from here.</p>`;return;}
+  out.innerHTML=`<dl>
+    <dt>Code</dt><dd>${esc(rec.code)}</dd>
+    <dt>Status</dt><dd>${esc(rec.status)}</dd>
+    <dt>Sent</dt><dd>${new Date(rec.ts).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})}</dd>
+    <dt>Place</dt><dd>${esc(rec.city)}, ${esc(rec.state)}</dd>
+    <dt>Needs</dt><dd>${esc(NEEDS[rec.need]||"")}</dd>
+    <dt>Fees</dt><dd>${esc(PAY[rec.pay]||"")}</dd>
+    <dt>Linked case</dt><dd>${rec.caseRef?esc(rec.caseRef):"None"}</dd>
+  </dl>`;
+};
+
+load();
+</script>

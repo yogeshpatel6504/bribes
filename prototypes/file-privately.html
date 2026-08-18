@@ -1,0 +1,478 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File privately — Bina Raseed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Karla:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#E3E9E2;--stub:#F7F9F4;--ink:#14231C;--muted:#65786D;
+  --stamp:#B4232A;--seal:#1F3A6E;--line:#C3CFC4;
+  --display:"Bitter",Georgia,serif;--body:"Karla","Helvetica Neue",Arial,sans-serif;--data:"Courier Prime","Courier New",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 28px;background-attachment:fixed}
+a{color:var(--seal)}
+:focus-visible{outline:2.5px solid var(--stamp);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+
+header{border-bottom:2px solid var(--ink);background:var(--paper)}
+.bar{display:flex;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}
+.seal{width:38px;height:38px;border:2px solid var(--seal);border-radius:50%;display:grid;place-items:center;
+  font-family:var(--data);font-size:9px;font-weight:700;color:var(--seal);letter-spacing:.5px;line-height:1;flex:none}
+.wordmark{font-family:var(--display);font-size:21px;font-weight:700;margin:0}
+.wordmark span{display:block;font-family:var(--data);font-size:10px;font-weight:400;letter-spacing:1.6px;
+  text-transform:uppercase;color:var(--muted);margin-top:2px}
+.bar .spacer{flex:1}
+.exit{background:var(--stamp);color:var(--stub);border:none;padding:11px 16px;font-family:var(--data);font-weight:700;
+  font-size:11px;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer}
+.exit:hover{background:var(--ink)}
+.backlink{font-family:var(--data);font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
+.menu{display:flex;flex-wrap:wrap;border-top:1.5px solid var(--line)}
+.menu a{padding:11px 16px;font-family:var(--data);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;
+  text-decoration:none;color:var(--muted);border-right:1.5px solid var(--line)}
+.menu a:hover{background:var(--stub);color:var(--ink)}
+.menu a.on{background:var(--ink);color:var(--stub)}
+
+.stub{position:relative;background:var(--stub);border:1.5px solid var(--line);padding:26px 26px 26px 42px;margin-bottom:26px}
+.stub::before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;
+  background-image:radial-gradient(circle 3.2px at 8px 7px,var(--paper) 3.2px,transparent 3.4px);
+  background-size:16px 14px;background-repeat:repeat-y;border-right:1.5px dashed var(--line)}
+
+.hero{padding:34px 0 4px}
+.eyebrow{font-family:var(--data);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(27px,5vw,40px);line-height:1.08;letter-spacing:-1px;margin:0 0 12px}
+h1 em{font-style:normal;color:var(--seal)}
+.lead{color:var(--muted);margin:0;max-width:56ch}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--ink);margin-bottom:26px;background:var(--stub)}
+.split>div{padding:20px 22px}
+.split>div+div{border-left:1.5px solid var(--ink)}
+.split h3{font-family:var(--data);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 10px}
+.split .pub h3{color:var(--stamp)}
+.split .priv h3{color:var(--seal)}
+.split ul{margin:0;padding-left:18px;font-size:14.5px}
+.split li{margin-bottom:7px}
+
+h2{font-family:var(--display);font-size:23px;margin:0 0 4px}
+.sub{font-family:var(--data);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+.warn{border-left:4px solid var(--seal);background:rgba(31,58,110,.06);padding:12px 15px;margin:0 0 22px;font-size:14.5px}
+.warn.red{border-color:var(--stamp);background:rgba(180,35,42,.06)}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.wide{grid-column:1/-1}
+label{font-family:var(--data);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+label .req{color:var(--stamp)}
+input,select,textarea{font-family:var(--body);font-size:15px;color:var(--ink);background:#fff;
+  border:1.5px solid var(--line);border-bottom:1.5px solid var(--ink);padding:10px 11px;width:100%;border-radius:0}
+input[type=file]{font-family:var(--data);font-size:12.5px;padding:9px}
+textarea{resize:vertical;min-height:110px}
+.hint{font-size:12.5px;color:var(--muted)}
+fieldset{border:1.5px solid var(--line);background:#fff;padding:16px 18px;margin:0}
+legend{font-family:var(--data);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);padding:0 7px}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radios label{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;padding:9px 12px;
+  font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+.radios input{width:auto;accent-color:var(--seal)}
+.radios label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin-bottom:12px;
+  font-family:var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
+.check:last-child{margin-bottom:0}
+.check input{width:auto;margin-top:3px;accent-color:var(--seal);flex:none}
+.check small{display:block;color:var(--muted);font-size:13px}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.thumbs figure{position:relative;margin:0;width:88px;height:88px;border:1.5px solid var(--ink);background:#fff}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:-9px;right:-9px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--stub);
+  background:var(--stamp);color:var(--stub);font-family:var(--data);font-weight:700;font-size:13px;line-height:1;padding:0;cursor:pointer}
+
+.actions{display:flex;align-items:center;gap:14px;margin-top:24px;flex-wrap:wrap}
+button{font-family:var(--body);font-size:15px;cursor:pointer}
+.btn{background:var(--seal);color:var(--stub);border:none;padding:12px 20px;font-weight:700}
+.btn:hover{background:var(--ink)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:10px 17px;font-weight:700}
+.btn-ghost:hover{background:var(--ink);color:var(--stub)}
+.error{color:var(--stamp);font-size:14.5px;font-weight:700}
+
+.code{font-family:var(--data);font-weight:700;font-size:clamp(24px,6vw,34px);letter-spacing:3px;color:var(--seal);
+  border:2px dashed var(--seal);padding:18px;text-align:center;margin:6px 0 14px;background:var(--paper)}
+.status{display:inline-block;font-family:var(--data);font-size:10.5px;font-weight:700;letter-spacing:1.4px;
+  text-transform:uppercase;border:1.5px solid var(--seal);color:var(--seal);padding:4px 8px}
+.lookup{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.lookup .field{flex:1;min-width:200px}
+.result{margin-top:18px;border-top:1.5px dashed var(--line);padding-top:16px}
+.result dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:0 0 14px}
+.result dt{font-family:var(--data);font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.result dd{margin:0;font-size:14.5px}
+.demo-flag{background:var(--seal);color:var(--stub);font-family:var(--data);font-weight:700;font-size:10.5px;
+  letter-spacing:1.4px;text-transform:uppercase;padding:9px 13px;margin:0 0 20px}
+
+footer{border-top:2px solid var(--ink);padding:24px 0 44px;font-size:13.5px;color:var(--muted);margin-top:14px}
+footer p{max-width:66ch;margin:0 0 10px}
+[hidden]{display:none!important}
+@media (max-width:720px){.grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}
+  .split>div+div{border-left:none;border-top:1.5px solid var(--ink)}
+  .stub{padding:20px 18px 20px 34px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header>
+  <div class="wrap bar">
+    <div class="seal">BR</div>
+    <h2 class="wordmark">Bina Raseed<span>Private filing</span></h2>
+    <div class="spacer"></div>
+    <button class="exit" id="exit" title="Leaves this page immediately">Leave now</button>
+  </div>
+  <nav class="wrap menu">
+    <a href="bina-raseed.html">Public record</a>
+    <a class="on" href="file-privately.html">File privately</a>
+    <a href="legal-help.html">Legal help</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Not published · Not listed · Not searchable</p>
+    <h1>Tell us what happened <em>without publishing it</em>.</h1>
+    <p class="lead">Some people cannot afford to have their case appear on a public page — a pending file, a job at stake, a small town where the office knows everyone. File it here instead. It goes to the review team and nowhere else.</p>
+  </section>
+
+  <div class="split">
+    <div class="pub">
+      <h3>The public record</h3>
+      <ul>
+        <li>Appears on the site the moment you post it</li>
+        <li>Anyone can read, filter and confirm it</li>
+        <li>Can collect a case fund once verified</li>
+        <li>Builds the pattern that gets a department noticed</li>
+      </ul>
+    </div>
+    <div class="priv">
+      <h3>A private filing</h3>
+      <ul>
+        <li>Read only by the review team</li>
+        <li>Never listed, never searchable, never funded</li>
+        <li>Counted in public totals only as a number, with no detail attached</li>
+        <li>Passed to an authority or a lawyer only if you tick that box below</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="stub" id="formCard">
+    <p class="demo-flag">Prototype — stored only in this browser, on this device</p>
+    <h2>File privately</h2>
+    <p class="sub">No account, no name required</p>
+
+    <div class="warn">Leave the contact fields empty and this filing is fully anonymous — but then nobody can come back to you with a question, and a case that cannot be checked usually stops there. Fill them in only if you accept that trade.</div>
+
+    <form id="form" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="f-state">State or UT <span class="req">*</span></label>
+          <select id="f-state" required></select>
+        </div>
+        <div class="field">
+          <label for="f-city">City or town <span class="req">*</span></label>
+          <input id="f-city" placeholder="Ahmedabad" required>
+        </div>
+        <div class="field">
+          <label for="f-area">Area or office <span class="req">*</span></label>
+          <input id="f-area" placeholder="Naranpura, Sub-Registrar office" required>
+        </div>
+        <div class="field">
+          <label for="f-dept">Department <span class="req">*</span></label>
+          <select id="f-dept" required></select>
+        </div>
+        <div class="field">
+          <label for="f-service">What did you need? <span class="req">*</span></label>
+          <input id="f-service" placeholder="Property registration" required>
+        </div>
+        <div class="field">
+          <label for="f-amount">Amount asked, in rupees <span class="req">*</span></label>
+          <input id="f-amount" type="number" min="0" step="1" placeholder="5000" required>
+        </div>
+        <div class="field">
+          <label for="f-month">Month it happened</label>
+          <input id="f-month" type="month">
+        </div>
+        <div class="field">
+          <label for="f-status">Is the work still pending?</label>
+          <select id="f-status">
+            <option value="pending">Yes, still stuck</option>
+            <option value="done">No, it was completed</option>
+            <option value="abandoned">I gave up on it</option>
+          </select>
+        </div>
+
+        <div class="field wide">
+          <label>What happened <span class="req">*</span></label>
+          <div class="radios">
+            <label><input type="radio" name="outcome" value="paid" checked> I paid</label>
+            <label><input type="radio" name="outcome" value="refused-got"> I refused, work still done</label>
+            <label><input type="radio" name="outcome" value="refused-denied"> I refused, work blocked</label>
+            <label><input type="radio" name="outcome" value="asked"> Asked, I walked away</label>
+          </div>
+        </div>
+
+        <div class="field wide">
+          <label for="f-story">Tell it in full <span class="req">*</span></label>
+          <textarea id="f-story" maxlength="2000" placeholder="Because this is not published, you can write more here than you would on the public page — dates, how many visits, what was said, what you were told to do."></textarea>
+          <span class="hint">Nothing here is published. <span id="counter">0 / 2000</span></span>
+        </div>
+
+        <div class="field wide">
+          <label for="f-files">Proof — photo or scan</label>
+          <input id="f-files" type="file" accept="image/*" multiple>
+          <span class="hint">Up to 3 images. Location and camera data are stripped from every photo before it is stored.</span>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+
+        <div class="field wide">
+          <fieldset>
+            <legend>If we need to reach you</legend>
+            <div class="grid">
+              <div class="field">
+                <label for="f-contact">Email or phone, if you want</label>
+                <input id="f-contact" placeholder="Leave empty to stay anonymous">
+              </div>
+              <div class="field">
+                <label for="f-when">Safe time to call</label>
+                <input id="f-when" placeholder="Weekdays after 7pm">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="field wide">
+          <fieldset>
+            <legend>What we may do with this</legend>
+            <label class="check"><input type="checkbox" id="c-stats" checked>
+              <span>Count it in public totals<small>Only the state, department and amount become part of the statistics. Your account of what happened is never shown.</small></span></label>
+            <label class="check"><input type="checkbox" id="c-acb">
+              <span>Pass it to the Anti-Corruption Bureau or the relevant vigilance office<small>They will usually need to contact you for it to go anywhere.</small></span></label>
+            <label class="check"><input type="checkbox" id="c-lawyer">
+              <span>Show it to a lawyer working with us, for advice on your options</span></label>
+            <label class="check"><input type="checkbox" id="c-press">
+              <span>Share it with a journalist, without your name or contact<small>We would ask you again before anything is printed.</small></span></label>
+            <label class="check"><input type="checkbox" id="c-publish">
+              <span>Ask me later whether this can be published on the public record<small>Never published without asking you first.</small></span></label>
+          </fieldset>
+        </div>
+
+        <div class="field wide">
+          <label class="check"><input type="checkbox" id="f-agree">
+            <span>This is true to the best of my knowledge, and I understand this site cannot investigate or guarantee any outcome.</span></label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="submit">File privately</button>
+        <span class="error" id="err" role="alert"></span>
+      </div>
+    </form>
+  </section>
+
+  <section class="stub" id="doneCard" hidden>
+    <h2>Filed. Keep this code.</h2>
+    <p class="sub">Written down nowhere else</p>
+    <div class="code" id="codeOut">————</div>
+    <div class="warn red">This code is the only way to check your filing later. It is not emailed and it cannot be recovered — if you lose it, the filing stays in the system but you can no longer reach it. Write it on paper now.</div>
+    <p id="doneSummary"></p>
+    <div class="actions">
+      <button class="btn-ghost" id="copyCode">Copy the code</button>
+      <button class="btn-ghost" id="fileAnother">File another</button>
+    </div>
+  </section>
+
+  <section class="stub">
+    <h2>Check a filing you made</h2>
+    <p class="sub">Enter the code you were given</p>
+    <div class="lookup">
+      <div class="field">
+        <label for="q-code">Case code</label>
+        <input id="q-code" placeholder="PVT-7K3M-2QX9">
+      </div>
+      <button class="btn" id="lookupBtn">Look it up</button>
+    </div>
+    <div id="lookupOut" class="result" hidden></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Staying safe on a shared device.</strong> This page keeps nothing visible once you close it, but your browser keeps a history. Use a private window, or clear history afterwards. The red button at the top leaves this page immediately.</p>
+    <p><strong>In this prototype</strong>, private filings are stored only in your own browser and are not visible to anyone else, including other people using this page. A real deployment must encrypt them on a server that the public site cannot read.</p>
+    <p><strong>If you are being threatened</strong>, this is not the place to start. Call the police helpline on 112, or your state Anti-Corruption Bureau. This site cannot protect anyone.</p>
+    <p><button class="btn-ghost" id="wipe">Delete every private filing on this device</button></p>
+  </div>
+</footer>
+
+<script>
+const STATES=["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
+const DEPTS=["Police","Municipal corporation or nagar palika","Regional Transport Office (RTO)","Sub-Registrar / property registration","Revenue and land records","Electricity board","Water supply and sewerage","Public Works Department","Government hospital or health","Education","Food and civil supplies (ration)","Labour","Commercial tax / GST","Income tax","Passport office","Customs and excise","Courts and judiciary","Panchayat","Pollution control board","Fire department","Railways","Public sector bank","Other"];
+const OUTCOMES={paid:"Paid",'refused-got':"Refused, work still done",'refused-denied':"Refused, work blocked",asked:"Asked, walked away"};
+const KEY="bina-raseed-private-v1";
+const ATT="bina-raseed-priv-att:";
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rupees=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+function fill(sel,items,ph){sel.innerHTML=`<option value="">${esc(ph)}</option>`+items.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");}
+fill($("f-state"),STATES,"Choose a state");
+fill($("f-dept"),DEPTS,"Choose a department");
+
+/* Codes avoid 0/O and 1/I, which people misread off a scrap of paper. */
+const ALPHABET="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function caseCode(){
+  const pick=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>ALPHABET[b%ALPHABET.length]).join("");
+  return `PVT-${pick(4)}-${pick(4)}`;
+}
+
+let filings=[],pending=[],memoryOnly=false;
+
+async function load(){
+  if(!window.storage){memoryOnly=true;return;}
+  try{filings=JSON.parse((await window.storage.get(KEY,false)).value)||[];}
+  catch(e){filings=[];}
+}
+async function save(){
+  if(memoryOnly||!window.storage) return true;
+  try{await window.storage.set(KEY,JSON.stringify(filings),false);return true;}catch(e){return false;}
+}
+
+/* Canvas re-encoding drops EXIF, so GPS and camera data never get stored. */
+function shrink(file,max=1100,q=.62){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{
+      const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");
+      c.width=Math.round(img.width*s)||1;c.height=Math.round(img.height*s)||1;
+      const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
+      x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",q));
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("bad"));};
+    img.src=url;
+  });
+}
+function renderThumbs(){
+  $("thumbs").innerHTML=pending.map((src,i)=>
+    `<figure><img src="${src}" alt="Image ${i+1} attached to this filing">
+     <button type="button" data-drop="${i}" aria-label="Remove image ${i+1}">×</button></figure>`).join("");
+}
+$("thumbs").onclick=e=>{
+  const b=e.target.closest("[data-drop]");
+  if(b){pending.splice(Number(b.dataset.drop),1);renderThumbs();}
+};
+$("f-files").onchange=async e=>{
+  const picked=[...e.target.files];e.target.value="";$("err").textContent="";
+  for(const f of picked){
+    if(pending.length>=3){$("err").textContent="Three images is the limit.";break;}
+    if(f.type.startsWith("video/")){$("err").textContent="Video is too large to store here. Attach a still frame instead.";continue;}
+    if(!f.type.startsWith("image/")){$("err").textContent="Attach an image — a photo or a scan.";continue;}
+    try{pending.push(await shrink(f));}catch(err){$("err").textContent="That file could not be read as an image.";}
+  }
+  renderThumbs();
+};
+$("f-story").oninput=e=>{$("counter").textContent=`${e.target.value.length} / 2000`;};
+
+$("form").onsubmit=async ev=>{
+  ev.preventDefault();
+  const g=id=>$(id).value.trim();
+  const rec={
+    code:caseCode(),
+    state:g("f-state"),city:g("f-city"),area:g("f-area"),dept:g("f-dept"),
+    service:g("f-service"),amount:Number(g("f-amount")),month:g("f-month"),
+    workStatus:g("f-status"),story:g("f-story"),
+    contact:g("f-contact"),callWhen:g("f-when"),
+    outcome:document.querySelector("input[name=outcome]:checked").value,
+    consent:{stats:$("c-stats").checked,acb:$("c-acb").checked,lawyer:$("c-lawyer").checked,
+             press:$("c-press").checked,publish:$("c-publish").checked},
+    atts:pending.length,status:"Received",ts:Date.now()
+  };
+  const missing=["state","city","area","dept","service"].find(k=>!rec[k]);
+  if(missing) return void($("err").textContent="Fill in the state, city, area, department and what you needed.");
+  if(!g("f-amount")||!(rec.amount>=0)) return void($("err").textContent="Enter the amount in rupees. Put 0 if no figure was named.");
+  if(!rec.story) return void($("err").textContent="Write what happened. This is the part a reviewer reads.");
+  if(!$("f-agree").checked) return void($("err").textContent="Tick the last box to confirm the filing is true.");
+  $("err").textContent="";
+
+  filings.push(rec);
+  const ok=await save();
+  if(window.storage&&!memoryOnly){
+    for(let i=0;i<pending.length;i++){
+      try{await window.storage.set(ATT+rec.code+":"+i,pending[i],false);}catch(e){}
+    }
+  }
+  pending=[];renderThumbs();$("form").reset();$("counter").textContent="0 / 2000";
+
+  const routed=[rec.consent.acb&&"the Anti-Corruption Bureau",rec.consent.lawyer&&"a lawyer",
+                rec.consent.press&&"a journalist"].filter(Boolean);
+  $("codeOut").textContent=rec.code;
+  $("doneSummary").innerHTML=`Filed on ${new Date(rec.ts).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})}. `+
+    (routed.length?`You have allowed it to be shown to ${esc(routed.join(", "))}. `:`You have not allowed it to be shown to anyone outside the review team. `)+
+    (rec.contact?`We can reach you on the contact you gave.`:`You left no contact, so nobody can follow up — the filing stands as a record only.`)+
+    (ok?"":" <strong>It could not be saved, so it will disappear when you close this page.</strong>");
+  $("formCard").hidden=true;$("doneCard").hidden=false;
+  $("doneCard").scrollIntoView({behavior:"smooth",block:"start"});
+};
+
+$("copyCode").onclick=async()=>{
+  try{await navigator.clipboard.writeText($("codeOut").textContent);$("copyCode").textContent="Copied";
+    setTimeout(()=>$("copyCode").textContent="Copy the code",1600);}
+  catch(e){$("copyCode").textContent="Copy it by hand";}
+};
+$("fileAnother").onclick=()=>{$("doneCard").hidden=true;$("formCard").hidden=false;
+  $("formCard").scrollIntoView({behavior:"smooth",block:"start"});};
+
+$("lookupBtn").onclick=()=>{
+  const code=$("q-code").value.trim().toUpperCase();
+  const out=$("lookupOut");out.hidden=false;
+  const rec=filings.find(f=>f.code===code);
+  if(!rec){
+    out.innerHTML=`<p><strong>No filing on this device carries that code.</strong> Check the letters again — codes never contain the digit 0 or the letter O. A filing made in a different browser or on another device cannot be reached from here.</p>`;
+    return;
+  }
+  const c=rec.consent||{};
+  const shared=[c.acb&&"Anti-Corruption Bureau",c.lawyer&&"Lawyer",c.press&&"Journalist"].filter(Boolean);
+  out.innerHTML=`<span class="status">${esc(rec.status)}</span>
+    <dl>
+      <dt>Code</dt><dd>${esc(rec.code)}</dd>
+      <dt>Filed</dt><dd>${new Date(rec.ts).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})}</dd>
+      <dt>Office</dt><dd>${esc(rec.area)}, ${esc(rec.city)} · ${esc(rec.state)}</dd>
+      <dt>Department</dt><dd>${esc(rec.dept)}</dd>
+      <dt>Amount</dt><dd>${esc(rupees(rec.amount))} · ${esc(OUTCOMES[rec.outcome]||"")}</dd>
+      <dt>Proof</dt><dd>${rec.atts?`${rec.atts} image${rec.atts>1?"s":""} stored`:"None"}</dd>
+      <dt>Contact</dt><dd>${rec.contact?"Given":"None — anonymous"}</dd>
+      <dt>May be shown to</dt><dd>${shared.length?esc(shared.join(", ")):"Nobody outside the review team"}</dd>
+    </dl>
+    <button class="btn-ghost" id="withdraw">Withdraw this filing</button>`;
+  $("withdraw").onclick=async()=>{
+    if(!confirm("Withdraw this filing and delete it, including any images? This cannot be undone.")) return;
+    for(let i=0;i<(rec.atts||0);i++){try{await window.storage.delete(ATT+rec.code+":"+i,false);}catch(e){}}
+    filings=filings.filter(f=>f.code!==rec.code);
+    await save();
+    out.innerHTML=`<p><strong>Withdrawn.</strong> The filing and its images are deleted. The code no longer works.</p>`;
+  };
+};
+
+$("wipe").onclick=async()=>{
+  if(!confirm("Delete every private filing stored in this browser? This cannot be undone.")) return;
+  for(const f of filings){
+    for(let i=0;i<(f.atts||0);i++){try{await window.storage.delete(ATT+f.code+":"+i,false);}catch(e){}}
+  }
+  filings=[];await save();
+  $("lookupOut").hidden=false;
+  $("lookupOut").innerHTML=`<p><strong>Deleted.</strong> Nothing filed privately remains in this browser.</p>`;
+};
+
+$("exit").onclick=()=>{
+  try{$("form").reset();}catch(e){}
+  location.replace("https://www.google.com");
+};
+
+load();
+</script>
