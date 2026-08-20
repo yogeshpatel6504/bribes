@@ -26,13 +26,15 @@ ported to React; they stay in the repo as the visual and behavioural reference.
 app/
   page.tsx              public record
   file-privately/       private filing route
+  rti/                  RTI application builder
   legal-help/           free legal aid, section 12 checker, panel referral
   globals.css           design tokens and the counterfoil
 components/
   SiteHeader, Sheet, Lightbox, ImagePicker    shared
-  record/ private/ legal/                     per route
+  record/ private/ rti/ legal/                per route
 lib/
   reference.ts   states, departments, per-state ACB routing
+  rti.ts         RTI routing, question templates, application text
   images.ts      client-side EXIF strip by canvas redraw
   codes.ts       CSPRNG case codes, no 0/O or 1/I
   localStore.ts  useSyncExternalStore over localStorage
@@ -61,6 +63,32 @@ survives the port to a database, and rule 8 in `CLAUDE.md` says why:
 - **No Turnstile and no rate limiting** on any write.
 - **Nothing screens submissions for personal names**, which rule 1 requires at
   both submission and moderation.
+
+`/rti` is the exception and stays as it is: it stores nothing at all, in the
+prototype and in production alike. See below.
+
+## The RTI route
+
+`/rti` writes a Right to Information application for the reader to send
+themselves. It explains the Act, works out whether the office is a central or a
+state body and where the application therefore goes, offers question templates
+grouped by what the reader is trying to find out, and composes the letter.
+
+Two things about it are deliberate and must not change:
+
+- **It stores nothing and sends nothing.** An RTI application legally requires
+  the applicant's name and postal address — section 6(2) says no reason need be
+  given, but a request nobody can reply to is worthless. That makes this the one
+  page on the site that asks for a name, so the text is composed in the browser
+  and never touches a server, a database or `localStorage`. Adding an autosave
+  or a "we will file it for you" button breaks the promise on the page.
+- **It does not file on anyone's behalf.** An RTI is made by a citizen in their
+  own name. The page writes the letter, tells the reader where to send it, and
+  stops there.
+
+The application asks for the *designation and post* of the official holding a
+file, never a name — consistent with rule 1, and the part that actually matters
+for accountability.
 
 ## Carried over from the prototype review
 

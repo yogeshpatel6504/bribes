@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import EligibilityChecker from "./EligibilityChecker";
 import { legalCode } from "@/lib/codes";

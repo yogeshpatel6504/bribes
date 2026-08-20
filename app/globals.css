@@ -283,3 +283,26 @@ footer p{max-width:66ch;margin:0 0 10px}
   .page-private .stub,.page-legal .stub{padding:20px 18px 20px 34px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ---------- page: file an RTI ---------- */
+.page-rti .stub h3{margin-top:26px}
+.qpick{margin:0 0 14px}
+.qpick .check small{margin-top:4px;line-height:1.45}
+.steps{margin:0 0 12px;padding-left:22px}
+.steps li{margin-bottom:10px}
+/* The application itself. Monospace because it is a document, not prose, and
+   because a reader checking it against the office's copy needs fixed columns. */
+.draft{font-family:var(--data);font-size:13.5px;line-height:1.62;white-space:pre-wrap;word-wrap:break-word;
+  background:#fff;border:1.5px solid var(--ink);padding:22px 20px;margin:0 0 4px;overflow-x:auto}
+
+/* ---------- print: the reader takes this to a counter ---------- */
+@media print{
+  body{background:#fff;background-image:none;color:#000}
+  header,footer,nav,.no-print,.hero{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .stub{border:none;background:#fff;padding:0;margin:0}
+  .stub::before{display:none}
+  .stub h2,.stub .sub{display:none}
+  .draft{border:none;padding:0;font-size:12pt;line-height:1.6;color:#000}
+  a[href]::after{content:""}
+}

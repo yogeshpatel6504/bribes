@@ -74,7 +74,7 @@ export default function LegalSheet({ report, onClose }: { report: Report; onClos
             rupees and several states set their own, and the office must reply in 30 days. Asking &ldquo;what is the
             current status of file number X, and which officer is it with&rdquo; makes the delay official and
             traceable. If no reply comes, the first appeal goes to the department&rsquo;s appellate officer within 30
-            days.
+            days. <Link href="/rti">This site will write the application for you</Link>.
           </li>
           {s.act ? (
             <li>

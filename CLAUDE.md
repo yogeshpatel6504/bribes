@@ -154,6 +154,24 @@ Re-verify every number and portal before each release, and keep the visible
 "confirm on the official site" note. Have a lawyer read the legal pages once
 before launch.
 
+## The RTI route
+
+`/rti` drafts a Right to Information application. It is the one page that asks
+for a name, because section 6(2) of the RTI Act requires the applicant's name
+and address on the application itself. Two constraints follow, and neither is
+negotiable:
+
+- **Nothing is stored and nothing is sent.** The application is composed in the
+  browser and never reaches a server, a database or local storage. No autosave,
+  no draft recovery, no "email it to me".
+- **The site never files on anyone's behalf.** An RTI is made by a citizen in
+  their own name; no agent can make it for them. The page writes the letter and
+  says where to send it.
+
+Ask for the designation and post of the official holding a file, never a name —
+rule 1 applies to generated documents too, and the post is what matters for
+accountability anyway.
+
 ## Definition of done for any feature
 
 - Works on a 360px phone screen

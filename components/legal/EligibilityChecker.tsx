@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { scrollTo } from "@/lib/motion";
 
@@ -119,8 +120,9 @@ export default function EligibilityChecker() {
               are still worth doing before you spend money.
             </p>
             <p>
-              Call <strong>14454</strong> for Tele-Law advice, and file an RTI on your stuck file first — a great many
-              of these matters end there without a lawyer at all. If you still need one, send the request below.
+              Call <strong>14454</strong> for Tele-Law advice, and <Link href="/rti">file an RTI</Link> on your stuck
+              file first — a great many of these matters end there without a lawyer at all. If you still need one, send
+              the request below.
             </p>
           </div>
         ) : null}

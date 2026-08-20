@@ -26,3 +26,12 @@ export const dayLabel = (ts: number) =>
 /** City is free text, so fold case and spacing before comparing or grouping. */
 export const normaliseCity = (city: string) => city.trim().replace(/\s+/g, " ");
 export const cityKey = (city: string) => normaliseCity(city).toLowerCase();
+
+/** "2026-03-03" from an <input type="date"> becomes "3 March 2026".
+    Parsed by parts, not by Date(string), which would shift a day west of UTC. */
+export function formatDateInput(value: string) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+  if (!m) return value.trim();
+  const [, y, mm, dd] = m;
+  return `${Number(dd)} ${MONTHS[Number(mm) - 1] ?? ""} ${y}`.replace(/\s+/g, " ").trim();
+}
